@@ -404,7 +404,7 @@ const LESSONS_SRC = `
 ? How much power does one AI rack take here? | About a hundred kilowatts | About ten kilowatts | About one kilowatt
 ? How will they avoid mixing up the feeds? | With colours and labels | With padlocks | By using only side A
 
-# silownia | Drobna kontuzja | Tłumaczysz fizjoterapeucie, co cię boli
+# silownia | Drobna kontuzja | Tłumaczysz fizjoterapeucie, co Cię boli
 = to pull a muscle | naciągnąć mięsień | I think I've *pulled a muscle* in my back.
 = lower back | dolna część pleców, lędźwie | My *lower back* is stiff in the morning.
 = swollen | spuchnięty | My knee is a bit *swollen*.

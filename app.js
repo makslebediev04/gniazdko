@@ -77,7 +77,7 @@ const cable = (l, fresh) => {
   const cols = ['#8b9196', '#8a5a36', '#17191b', '#1f7fd1', '#2f9444'];
   const d = due().length, n = stepOf(l);
   const on = [d === 0, n > 0, n > 1, n > 2, n > 3];
-  const now = d ? 0 : n < 4 ? n + 1 : -1;
+  const now = d && fresh === undefined ? 0 : n < 4 ? n + 1 : -1;
   const sub = [d ? `${d} ${plural(d, 'zwrot', 'zwroty', 'zwrotów')} do powtórzenia` : 'Dziś nic do powtórzenia', '7 nowych zwrotów', 'Posłuchaj i przeczytaj', '10 krótkich zadań', 'Powiedz swoje kwestie na głos'];
   const wires = cols.map((c, i) => {
     const y = 34 + i * 68, s = 146 + i * 12, x = on[i] ? 122 : 88;
