@@ -2,7 +2,7 @@
 const KEY = 'gniazdko-v1';
 const INTERVALS = [1, 3, 7, 14, 30]; // dni do następnej powtórki
 const STEPS = ['Powtórka', 'Słówka', 'Dialog', 'Ćwiczenia', 'Mówienie'];
-const TOPICS = { praca: ['Praca', '#0a5ca8'], podroze: ['Podróże', '#8a5a36'], silownia: ['Siłownia', '#7b8287'], odzywianie: ['Odżywianie', '#2f9444'] };
+const TOPICS = { praca: ['Praca', '#0a5ca8'], podroze: ['Podróże', '#8a5a36'], silownia: ['Siłownia', '#7b8287'], odzywianie: ['Odżywianie', '#2f9444'], rozmowy: ['Rozmowy', '#e3b900'] };
 const app = document.getElementById('app');
 
 // ---------- pomocnicze ----------
@@ -42,11 +42,11 @@ const streak = () => {
   while (st.days.includes(day(i))) { n++; i--; }
   return n;
 };
+const upcoming = () => ORDER.find(i => stepOf(i) < 4) ?? ORDER.at(-1);
+const place = l => ORDER.indexOf(l) + 1;
 const current = () => {
-  const today = LESSONS.findIndex((_, i) => st.lessons[i]?.done === day() && stepOf(i) === 4);
-  if (today >= 0 && st.next !== day()) return today;
-  const open = LESSONS.findIndex((_, i) => stepOf(i) < 4);
-  return open < 0 ? LESSONS.length - 1 : open;
+  const today = ORDER.find(i => st.lessons[i]?.done === day() && stepOf(i) === 4);
+  return today !== undefined && st.next !== day() ? today : upcoming();
 };
 
 // ---------- głos ----------
@@ -70,14 +70,15 @@ const sayBtns = t => synth ? `<div class="say"><button data-a="say" data-t="${es
 
 // ---------- widoki ----------
 let S = null;          // trwająca sesja: zwykłe dane
-let cat = '', query = '', msg = '';
+let cat = '', query = '', group = '', msg = '';
+const head = (h, p = '', meta = '') => `<header class="top"><div class="in">${meta}<h1>${h}</h1>${p && `<p>${p}</p>`}</div></header>`;
 
-const cable = l => {
+const cable = (l, fresh) => {
   const cols = ['#8b9196', '#8a5a36', '#17191b', '#1f7fd1', '#2f9444'];
   const d = due().length, n = stepOf(l);
   const on = [d === 0, n > 0, n > 1, n > 2, n > 3];
   const now = d ? 0 : n < 4 ? n + 1 : -1;
-  const sub = [d ? `${d} ${plural(d, 'słówko', 'słówka', 'słówek')} na dziś` : 'Nic na dziś', '7 zwrotów z przykładami', 'Rozmowa z tłumaczeniem', 'Pytania, luki, układanie', 'Twoje kwestie na głos'];
+  const sub = [d ? `${d} ${plural(d, 'zwrot', 'zwroty', 'zwrotów')} do powtórzenia` : 'Dziś nic do powtórzenia', '7 nowych zwrotów', 'Posłuchaj i przeczytaj', '10 krótkich zadań', 'Powiedz swoje kwestie na głos'];
   const wires = cols.map((c, i) => {
     const y = 34 + i * 68, s = 146 + i * 12, x = on[i] ? 122 : 88;
     const p = `M30 ${s}C70 ${s} 50 ${y} ${x} ${y}`;
@@ -87,44 +88,47 @@ const cable = l => {
   }).join('');
   return `<div class="cable"><svg viewBox="0 0 130 340" preserveAspectRatio="none" aria-hidden="true" fill="none">${wires}
     <path d="M-5 170h42" stroke="#33383b" stroke-width="76"/><path d="M-5 144h42" stroke="#596166" stroke-width="7"/></svg>
-    <ol>${STEPS.map((t, i) => `<li class="${on[i] ? 'on' : ''}"><button data-a="step" data-l="${l}" data-s="${i}" ${i === now ? 'aria-current="step"' : ''} ${(i === 0 && !d) || i > n + 1 ? 'disabled' : ''}><i class="screw"></i><span><b>${t}</b><small>${on[i] && i ? 'Zrobione, możesz powtórzyć' : sub[i]}</small></span></button></li>`).join('')}</ol></div>`;
+    <ol>${STEPS.map((t, i) => `<li class="${on[i] ? 'on' : ''} ${i === fresh ? 'fresh' : ''}"><button data-a="step" data-l="${l}" data-s="${i}" ${i === now ? 'aria-current="step"' : ''} ${(i === 0 && !d) || i > n + 1 ? 'disabled' : ''}><i class="screw"></i><span><b>${t}</b><small>${on[i] && i ? 'Zrobione' : sub[i]}</small></span></button></li>`).join('')}</ol></div>`;
 };
 
 const views = {
   dzis() {
     const l = current(), L = LESSONS[l], n = stepOf(l), d = due().length, s = streak();
+    const nx = LESSONS[upcoming()];
     const all = LESSONS.every((_, i) => stepOf(i) === 4), fin = n === 4;
-    const label = d ? 'Zacznij od powtórki' : fin ? (all ? 'Powtórz mówienie' : 'Zrób następną lekcję') : n ? 'Kontynuuj: ' + STEPS[n + 1].toLowerCase() : 'Zacznij lekcję';
-    return `<header class="top"><div class="in"><p class="meta"><span>Lekcja ${l + 1} z ${LESSONS.length}, ${TOPICS[L.topic][0].toLowerCase()}</span><span>${s ? `${s} ${plural(s, 'dzień', 'dni', 'dni')} z rzędu` : ''}</span></p>
-      <h1>${L.title}</h1><p>${fin ? 'Wszystko podłączone. Na dziś wystarczy.' : L.scene}</p></div></header>
+    const label = d ? 'Zacznij od powtórki' : fin ? (all ? 'Poćwicz mówienie' : 'Zacznij kolejną lekcję') : n ? 'Dalej: ' + STEPS[n + 1].toLowerCase() : 'Zacznij lekcję';
+    return `<header class="top"><div class="in"><p class="meta"><span>Lekcja ${place(l)} z ${LESSONS.length}, ${TOPICS[L.topic][0].toLowerCase()}</span><span>${s ? `${s} ${plural(s, 'dzień', 'dni', 'dni')} z rzędu` : ''}</span></p>
+      <h1>${L.title}</h1><p>${fin ? (all ? 'Cały kurs za Tobą. Zwroty nadal będą wracać do powtórki.' : `Na dziś gotowe. Następna lekcja: ${nx.title}.`) : L.scene}</p></div></header>
       <div class="box"><div class="in">${cable(l)}<div class="gap"><button class="go" data-a="${d ? 'step' : fin ? (all ? 'step' : 'next') : 'step'}" data-l="${l}" data-s="${d ? 0 : fin ? 4 : n + 1}">${label}</button></div></div></div>
-      ${saved ? '' : '<div class="in gap"><p class="note">Ta przeglądarka nie pozwala zapisać postępu. Wyłącz tryb prywatny.</p></div>'}`;
+      ${saved ? '' : '<div class="in gap"><p class="note">Postęp się nie zapisuje. Otwórz aplikację poza trybem prywatnym.</p></div>'}`;
   },
   lekcje() {
-    return `<div class="in" style="padding-top:28px"><h1>Lekcje</h1><div class="tabs">${['', ...Object.keys(TOPICS)].map(t => `<button data-a="cat" data-c="${t}" aria-pressed="${cat === t}">${t ? TOPICS[t][0] : 'Wszystkie'}</button>`).join('')}</div>
-      <ul class="list">${LESSONS.map((L, i) => cat && cat !== L.topic ? '' : `<li class="${stepOf(i) === 4 ? 'on' : ''}"><button data-a="step" data-l="${i}" data-s="${stepOf(i) % 4 + 1}"><i class="screw"></i><span><b>${i + 1}. ${L.title}</b><small>${stepOf(i) === 4 ? 'Zrobiona' : stepOf(i) ? `Zrobione ${stepOf(i)} z 4 części` : L.scene}</small></span></button></li>`).join('')}</ul></div>`;
+    const up = upcoming();
+    return `${head('Lekcje', 'Rób po kolei albo wybierz temat, który Ci się dziś przyda.')}<div class="in"><div class="tabs">${['', ...Object.keys(TOPICS)].map(t => `<button data-a="cat" data-c="${t}" aria-pressed="${cat === t}">${t ? TOPICS[t][0] : 'Wszystkie'}</button>`).join('')}</div>
+      <ul class="list">${ORDER.map(i => [LESSONS[i], i]).map(([L, i]) => cat && cat !== L.topic ? '' : `<li class="${stepOf(i) === 4 ? 'on' : ''} ${i === up && stepOf(i) < 4 ? 'next' : ''}" style="--c:${TOPICS[L.topic][1]}"><button data-a="step" data-l="${i}" data-s="${stepOf(i) % 4 + 1}"><i class="screw"></i><span><b>${place(i)}. ${L.title}</b><small>${stepOf(i) === 4 ? 'Ukończona' : stepOf(i) ? `W trakcie, ${stepOf(i)} z 4 części za Tobą` : L.scene}</small></span><em>${TOPICS[L.topic][0]}</em></button></li>`).join('')}</ul></div>`;
   },
   sciaga() {
-    return `<div class="in" style="padding-top:28px"><h1>Ściąga</h1><p class="note" style="margin:8px 0 16px">Dotknij zdania, żeby je usłyszeć. Alarmowe w Norwegii: 113 karetka, 110 straż, 112 policja.</p>
-      <input id="q" type="search" placeholder="Szukaj po polsku lub angielsku" aria-label="Szukaj zwrotu" value="${esc(query)}"><div id="hits">${hits()}</div></div>`;
+    return `${head('Ściąga', 'Gotowe zdania na budowę, w podróż i do rozmowy. Dotknij, żeby posłuchać.')}<div class="in"><p class="sos"><span><b>113</b> karetka</span><span><b>110</b> straż</span><span><b>112</b> policja</span></p>
+      <input id="q" type="search" placeholder="Szukaj po polsku lub angielsku" aria-label="Szukaj zwrotu" value="${esc(query)}"><div class="tabs">${['', ...new Set(PHRASES.map(p => p.cat))].map(c => `<button data-a="group" data-c="${c}" aria-pressed="${group === c}">${c || 'Wszystkie'}</button>`).join('')}</div><div id="hits">${hits()}</div></div>`;
   },
   postep() {
     const cards = Object.values(st.cards), known = cards.filter(c => c.b >= 3).length, done = LESSONS.filter((_, i) => stepOf(i) === 4).length, s = streak();
     return `<header class="top"><div class="in"><h1 style="margin-bottom:26px">Postęp</h1><div class="figs">
-      <div><b>${s}</b><span>${plural(s, 'dzień', 'dni', 'dni')} z rzędu</span></div><div><b>${done}</b><span>${plural(done, 'lekcja gotowa', 'lekcje gotowe', 'lekcji gotowych')}</span></div><div><b>${known}</b><span>opanowanych z ${cards.length} poznanych słówek</span></div></div></div></header>
-      <div class="in"><section><h2>Tematy</h2>${Object.entries(TOPICS).map(([t, [n, c]]) => {
+      <div><b>${s}</b><span>${plural(s, 'dzień', 'dni', 'dni')} z rzędu</span></div><div><b>${done}</b><span>${plural(done, 'ukończona lekcja', 'ukończone lekcje', 'ukończonych lekcji')}</span></div><div><b>${known}</b><span>dobrze zapamiętane, z ${cards.length} poznanych</span></div></div></div></header>
+      <div class="in"><section><h2>Ostatnie 7 dni</h2><ol class="week">${[-6, -5, -4, -3, -2, -1, 0].map(i => { const d = new Date(); d.setDate(d.getDate() + i); const ok = st.days.includes(day(i)); return `<li class="${ok ? 'on' : ''}"><i class="screw"></i>${['nd', 'pn', 'wt', 'śr', 'czw', 'pt', 'sb'][d.getDay()]}<span class="sr">${ok ? ', była nauka' : ', bez nauki'}</span></li>`; }).join('')}</ol></section>
+      <section><h2>Tematy</h2>${Object.entries(TOPICS).map(([t, [n, c]]) => {
         const a = LESSONS.map((L, i) => L.topic === t ? stepOf(i) : -1).filter(x => x >= 0), k = a.filter(x => x === 4).length;
         return `<div class="tp"><div><span>${n}</span><span>${k} z ${a.length}</span></div><i style="--p:${k / a.length * 100}%;--c:${c}"></i></div>`;
       }).join('')}</section>
-      <section><h2>Kopia postępu</h2><p class="note">Postęp jest zapisany tylko w tym telefonie. Skopiuj kod i wyślij go sobie, zanim zmienisz telefon lub wyczyścisz przeglądarkę.</p>
+      <section><h2>Zmieniasz telefon?</h2><p class="note">Postęp zapisuje się tylko na tym telefonie. Skopiuj kod, wyślij go sobie i wklej na nowym.</p>
       <div class="gap"><button class="alt" data-a="copy">Skopiuj kod</button></div>
-      <details><summary>Wczytaj kod z innego telefonu</summary><textarea id="code" rows="4" aria-label="Kod kopii"></textarea><button class="alt" style="margin-top:10px" data-a="load">Wczytaj i zastąp obecny postęp</button></details>
+      <details><summary>Mam kod ze starego telefonu</summary><textarea id="code" rows="4" aria-label="Kod kopii"></textarea><button class="alt" style="margin-top:10px" data-a="load">Wczytaj kod i zastąp obecny postęp</button></details>
       <p role="status" class="gap">${esc(msg)}</p></section></div>`;
   }
 };
 const hits = () => {
-  const q = query.trim().toLowerCase(), r = PHRASES.filter(p => !q || (p.en + ' ' + p.pl).toLowerCase().includes(q));
-  if (!r.length) return '<p class="gap">Nie ma takiego zwrotu. Spróbuj innego słowa.</p>';
+  const q = query.trim().toLowerCase(), r = PHRASES.filter(p => q ? (p.en + ' ' + p.pl).toLowerCase().includes(q) : !group || p.cat === group);
+  if (!r.length) return '<p class="gap">Nic nie znalazłem. Wpisz krótsze słowo, np. „kabel”.</p>';
   return [...new Set(r.map(p => p.cat))].map(c => `<section><h2>${c}</h2><ul class="list">${r.filter(p => p.cat === c).map(p => `<li><button data-a="say" data-t="${esc(p.en)}"><span><b lang="en">${esc(p.en)}</b><small>${esc(p.pl)}</small></span>${synth ? SPK : ''}</button></li>`).join('')}</ul></section>`).join('');
 };
 
@@ -154,6 +158,7 @@ const start = (l, s) => {
   ][s]();
   if (!items.length) return;
   S = { l, s, items, i: 0, open: false, ans: null, put: [], typed: '', miss: 0, total: items.length, again: [], pl: false, end: false };
+  if (location.hash !== '#lekcja') location.hash = 'lekcja';
   render(true);
 };
 const advance = () => {
@@ -189,54 +194,57 @@ const check = v => {
 const stepViews = [
   () => { // powtórka
     const [l, w] = S.items[S.i].split('-'), x = LESSONS[l].words[w];
-    return `<p class="note">Jak to powiesz po angielsku?</p><h1 class="gap">${x.pl}</h1>` + (S.open
-      ? `<p class="word gap" lang="en">${x.en}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}</div><div class="row gap"><button class="alt" data-a="bad">Nie wiedziałem</button><button class="go" data-a="good">Wiedziałem</button></div>`
-      : `<div class="gap"><button class="go" data-a="open">Pokaż odpowiedź</button></div>`);
+    return `<p class="note">Jak powiesz to po angielsku?</p><h1 class="gap">${x.pl}</h1>` + (S.open
+      ? `<p class="word gap" lang="en">${x.en}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}</div><div class="row act"><button class="alt" data-a="bad">Nie pamiętam</button><button class="go" data-a="good">Pamiętam</button></div>`
+      : `<div class="act"><button class="go" data-a="open">Pokaż odpowiedź</button></div>`);
   },
   () => { // słówka
     const x = LESSONS[S.l].words[S.items[S.i]];
-    return `<p class="word gap" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}${sayBtns(plain(x.ex))}</div>
-      <div class="row gap">${S.i ? '<button class="alt" data-a="back">Wstecz</button>' : ''}<button class="go" data-a="fwd">Dalej</button></div>`;
+    return `<p class="word gap" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}${synth ? `<div class="say"><button data-a="say" data-t="${esc(plain(x.ex))}">${SPK}Całe zdanie</button></div>` : ''}</div>
+      <div class="row act">${S.i ? '<button class="alt" data-a="back">Wstecz</button>' : ''}<button class="go" data-a="fwd">Dalej</button></div>`;
   },
   () => { // dialog
     const L = LESSONS[S.l];
-    return `<h1 class="gap">${L.title}</h1><p class="pl">${L.scene}</p><div class="say">${synth ? `<button data-a="all">${SPK}Odtwórz całość</button>` : ''}<button data-a="pl" aria-pressed="${S.pl}">${S.pl ? 'Ukryj polski' : 'Pokaż polski'}</button></div>
+    return `<h1 class="gap">${L.title}</h1><p class="pl">${L.scene}</p><div class="say">${synth ? `<button data-a="all">${SPK}Cała rozmowa</button>` : ''}<button data-a="pl" aria-pressed="${S.pl}">${S.pl ? 'Ukryj tłumaczenie' : 'Pokaż tłumaczenie'}</button></div>
       <div class="talk">${L.talk.map((t, i) => `<button data-a="line" data-i="${i}" class="${t.who === 'Ty' ? 'me' : ''}"><small>${t.who}</small><span lang="en">${esc(t.en)}</span>${S.pl ? `<em>${esc(t.pl)}</em>` : ''}</button>`).join('')}</div>
-      <div class="gap"><button class="go" data-a="fwd">Rozumiem, dalej</button></div>`;
+      <div class="act"><button class="go" data-a="fwd">Dalej</button></div>`;
   },
   () => { // ćwiczenia
     const it = S.items[S.i], A = S.ans;
     let h = '';
-    if (it.k === 'pick') h = `<p class="note">${it.about ? 'Pytanie do dialogu' : 'Wybierz tłumaczenie'}</p><h2 class="gap" ${it.about ? 'lang="en"' : ''}>${esc(it.q)}</h2><div class="opts" lang="en">${it.o.map(o => `<button data-a="pick" data-t="${esc(o)}" class="${A ? o === it.a ? 'good' : o === A.v ? 'wrong' : '' : ''}" ${A ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
-    if (it.k === 'gap') h = `<p class="note">Wpisz brakujące słowa</p><div class="ex" lang="en">${esc(it.ex).replace(/\*.+?\*/, `<b>${it.a.split(' ').map(w => w[0] + '_'.repeat(Math.max(2, Math.min(8, w.length - 1)))).join(' ')}</b>`)}</div><p class="pl">${it.q}</p>${A ? '' : sayBtns(it.say)}
+    if (it.k === 'pick') h = `<p class="note">${it.about ? 'Pamiętasz rozmowę?' : 'Jak to będzie po angielsku?'}</p><h2 class="gap" ${it.about ? 'lang="en"' : ''}>${esc(it.q)}</h2><div class="opts" lang="en">${it.o.map(o => `<button data-a="pick" data-t="${esc(o)}" class="${A ? o === it.a ? 'good' : o === A.v ? 'wrong' : '' : ''}" ${A ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    if (it.k === 'gap') h = `<p class="note">Uzupełnij zdanie</p><div class="ex" lang="en">${esc(it.ex).replace(/\*.+?\*/, `<b>${it.a.split(' ').map(w => w[0] + '_'.repeat(Math.max(2, Math.min(8, w.length - 1)))).join(' ')}</b>`)}</div><p class="pl">${it.q}</p>${A ? '' : sayBtns(it.say)}
       <form id="f" class="gap"><input id="typed" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Brakujące słowa" value="${esc(A ? A.v : S.typed)}" ${A ? 'disabled' : ''}>${A ? '' : '<button class="go" style="margin-top:12px">Sprawdź</button>'}</form>`;
-    if (it.k === 'order') h = `<p class="note">Ułóż zdanie po angielsku</p><h2 class="gap">${esc(it.q)}</h2><div class="chips ans" lang="en">${S.put.map((n, i) => `<button data-a="unput" data-i="${i}" ${A ? 'disabled' : ''}>${esc(it.w[n])}</button>`).join('')}</div>
-      <div class="chips" lang="en">${it.w.map((w, n) => S.put.includes(n) ? '' : `<button data-a="put" data-i="${n}">${esc(w)}</button>`).join('')}</div>${A ? '' : `<div class="gap"><button class="go" data-a="order" ${S.put.length < it.w.length ? 'disabled' : ''}>Sprawdź</button></div>`}`;
-    if (A) h += `<div class="res ${A.ok ? 'y' : 'n'}" role="status"><b>${A.ok ? 'Dobrze' : 'Jeszcze nie'}</b>${A.ok ? '' : `Poprawnie: <span lang="en">${esc(it.full || it.a + '.')}</span> To zadanie wróci na końcu.`}</div><div class="gap"><button class="go" data-a="fwd">Dalej</button></div>`;
+    if (it.k === 'order') h = `<p class="note">Ułóż zdanie ze słów</p><h2 class="gap">${esc(it.q)}</h2><div class="chips ans" lang="en">${S.put.map((n, i) => `<button data-a="unput" data-i="${i}" ${A ? 'disabled' : ''}>${esc(it.w[n])}</button>`).join('')}</div>
+      <div class="chips" lang="en">${it.w.map((w, n) => S.put.includes(n) ? '' : `<button data-a="put" data-i="${n}">${esc(w)}</button>`).join('')}</div>${A ? '' : `<div class="act"><button class="go" data-a="order" ${S.put.length < it.w.length ? 'disabled' : ''}>Sprawdź</button></div>`}`;
+    if (A) h += `<div class="res ${A.ok ? 'y' : 'n'}" role="status"><b>${A.ok ? 'Dobrze' : 'Nie tym razem'}</b>${A.ok ? '' : `Poprawnie: <span lang="en">${esc(it.full || it.a + '.')}</span> Spróbujesz jeszcze raz na końcu.`}</div><div class="act"><button class="go" data-a="fwd">Dalej</button></div>`;
     return h;
   },
   () => { // mówienie
     const T = LESSONS[S.l].talk, i = S.items[S.i], t = T[i], prev = i && T[i - 1].who !== 'Ty' ? T[i - 1] : null;
-    return `<p class="note">Powiedz to na głos po angielsku, potem porównaj</p>${prev ? `<div class="talk"><button data-a="say" data-t="${esc(prev.en)}"><small>${prev.who}</small><span lang="en">${esc(prev.en)}</span></button></div>` : ''}<h2 class="gap">${esc(t.pl)}</h2>` + (S.open
-      ? `<div class="ex" lang="en">${esc(t.en)}${sayBtns(t.en)}</div><p class="note gap">Nie musi być słowo w słowo. Liczy się, czy rozmówca by zrozumiał.</p><div class="row gap"><button class="alt" data-a="retry">Jeszcze raz później</button><button class="go" data-a="fwd">Udało się</button></div>`
-      : `<div class="gap"><button class="go" data-a="open">Sprawdź</button></div>`);
+    return `<p class="note">Powiedz to na głos po angielsku</p>${prev ? `<div class="talk"><button data-a="say" data-t="${esc(prev.en)}"><small>${prev.who}</small><span lang="en">${esc(prev.en)}</span></button></div>` : ''}<h2 class="gap">${esc(t.pl)}</h2>` + (S.open
+      ? `<div class="ex" lang="en">${esc(t.en)}${sayBtns(t.en)}</div><p class="note gap">Nie musi być słowo w słowo. Ważne, żeby rozmówca Cię zrozumiał.</p><div class="row act"><button class="alt" data-a="retry">Powtórzę później</button><button class="go" data-a="fwd">Powiedziałem</button></div>`
+      : `<div class="act"><button class="go" data-a="open">Pokaż, jak to brzmi</button></div>`);
   }
 ];
 const endView = () => {
   const n = S.s === 0 ? stepOf(S.l) + 1 : S.s + 1, more = n <= 4;
-  const info = S.s === 3 ? `${Math.max(0, S.total - new Set(S.items.slice(S.total).map(x => x.k + x.q)).size)} z ${S.total} dobrze za pierwszym razem.`
-    : S.s === 0 ? `Powtórzone słówka: ${S.total}. ${S.again.length ? `Do poprawy jutro: ${S.again.length}.` : 'Wszystkie pamiętasz.'}`
-    : S.s === 1 ? 'Te słówka wrócą jutro w powtórce.' : S.s === 2 ? 'Teraz sprawdź, ile zostało w głowie.' : 'Cała lekcja zrobiona. Jutro powtórka.';
-  return `<h1 class="gap">${S.s === 4 ? 'Lekcja podłączona' : STEPS[S.s] + ': gotowe'}</h1><p class="pl">${info}</p><div class="gap" style="display:grid;gap:12px">${more ? `<button class="go" data-a="step" data-l="${S.l}" data-s="${n}">Dalej: ${STEPS[n].toLowerCase()}</button>` : ''}<button class="${more ? 'alt' : 'go'}" data-a="close">${more ? 'Przerwa' : 'Zakończ'}</button></div>`;
+  const good = S.s === 3 ? S.total - new Set(S.items.slice(S.total).map(x => x.k + x.q)).size : 0;
+  const info = [`Powtórki: ${S.total}. ${S.again.length ? `Jutro wrócą te, które wypadły z głowy: ${S.again.length}.` : 'Wszystko pamiętasz.'}`,
+    'Jutro sprawdzisz, ile z tych zwrotów pamiętasz.', 'Teraz zobacz, ile zostało w głowie.', `Od razu dobrze: ${good} z ${S.total}.`, 'Cała lekcja za Tobą. Do jutra!'][S.s];
+  return `${head(S.s === 4 ? 'Lekcja skończona' : STEPS[S.s] + ': gotowe', info)}<div class="box"><div class="in">${cable(S.l, S.s)}</div></div>
+    <div class="in act stack">${more ? `<button class="go" data-a="step" data-l="${S.l}" data-s="${n}">Dalej: ${STEPS[n].toLowerCase()}</button>` : ''}<button class="${more ? 'alt' : 'go'}" data-a="close">${more ? 'Na razie tyle' : 'Zakończ'}</button></div>`;
 };
 
 const render = top => {
   document.body.classList.toggle('run', !!S);
   const name = views[location.hash.slice(1)] ? location.hash.slice(1) : 'dzis';
-  if (S) app.innerHTML = `<div class="in"><div class="bar"><button data-a="close" aria-label="Zamknij">&times;</button><i style="--p:${S.end ? 100 : S.i / S.items.length * 100}%"></i><span class="note">${STEPS[S.s]}</span></div>${S.end ? endView() : stepViews[S.s]()}</div>`;
+  if (S?.end) app.innerHTML = endView();
+  else if (S) app.innerHTML = `<div class="in step"><div class="bar"><button data-a="close" aria-label="Zamknij">&times;</button><i style="--p:${(S.i + 1) / S.items.length * 100}%"></i><span class="note">${STEPS[S.s]}${S.items.length > 1 ? ` ${S.i + 1}/${S.items.length}` : ''}</span></div>${stepViews[S.s]()}</div>`;
   else app.innerHTML = views[name]();
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (top) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
+  else if (S?.ans) app.querySelector('[data-a=fwd]').focus({ preventScroll: true });
 };
 
 // ---------- zdarzenia ----------
@@ -256,7 +264,7 @@ const acts = {
   say: d => { hush(); speak(d.t); }, slow: d => { hush(); speak(d.t, true); },
   step: d => start(+d.l, +d.s),
   next: () => { st.next = day(); save(); start(current(), 1); },
-  close: () => { hush(); S = null; render(true); },
+  close: () => { if (location.hash === '#lekcja') history.back(); else { hush(); S = null; render(true); } },
   open: () => { S.open = true; render(); const it = S.s ? LESSONS[S.l].talk[S.items[S.i]].en : LESSONS[S.items[S.i].split('-')[0]].words[S.items[S.i].split('-')[1]].en; speak(it); },
   fwd: advance, back: () => { hush(); S.i--; render(true); },
   good: () => grade(true), bad: () => grade(false),
@@ -266,17 +274,17 @@ const acts = {
   pick: d => check(d.t),
   put: d => { S.put.push(+d.i); render(); }, unput: d => { S.put.splice(+d.i, 1); render(); },
   order: () => check(S.put.map(n => S.items[S.i].w[n]).join(' ')),
-  cat: d => { cat = d.c; render(); },
+  cat: d => { cat = d.c; render(); }, group: d => { group = d.c; query = ''; render(); },
   copy: async () => {
     try { await navigator.clipboard.writeText(encode()); msg = 'Kod skopiowany.'; render(); }
-    catch { msg = 'Nie udało się skopiować. Zaznacz kod w polu poniżej i skopiuj ręcznie.'; render(); document.querySelector('details').open = true; document.getElementById('code').value = encode(); }
+    catch { msg = 'Telefon nie pozwolił skopiować kodu. Zaznacz go w polu powyżej i skopiuj ręcznie.'; render(); document.querySelector('details').open = true; document.getElementById('code').value = encode(); }
   },
   load: () => {
     try {
       const raw = JSON.parse(atob(document.getElementById('code').value.trim()));
       if (!raw?.lessons || !raw.cards) throw 0;
-      st = clean(raw); save(); msg = 'Postęp wczytany.';
-    } catch { msg = 'Ten kod jest niepełny lub uszkodzony. Obecny postęp został bez zmian.'; }
+      st = clean(raw); save(); msg = 'Gotowe, postęp wczytany.';
+    } catch { msg = 'Kod jest niepełny. Skopiuj go jeszcze raz w całości. Obecny postęp się nie zmienił.'; }
     render();
   }
 };
@@ -286,11 +294,15 @@ document.addEventListener('input', e => {
   if (e.target.id === 'q') { query = e.target.value; document.getElementById('hits').innerHTML = hits(); }
   if (e.target.id === 'typed') S.typed = e.target.value;
 });
-addEventListener('hashchange', () => { hush(); S = null; msg = ''; render(true); });
+const home = () => { if (location.hash === '#lekcja' && !S) history.replaceState(null, '', '#dzis'); };
+addEventListener('hashchange', () => {
+  if (location.hash === '#lekcja' && S) return;
+  hush(); S = null; msg = ''; home(); render(true);
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else if (!S && !/^(sciaga|postep)$/.test(location.hash.slice(1))) render(); });
 
 // ---------- start ----------
-const boot = d => { if (d?.S) S = d.S; if (typeof d?.query === 'string') query = d.query; render(); };
+const boot = d => { if (d?.S) S = d.S; if (typeof d?.query === 'string') query = d.query; home(); render(); };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ S, query }));
 if (hot?.ready) hot.ready(boot); else boot(hot?.data);
