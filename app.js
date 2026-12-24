@@ -114,7 +114,7 @@ const views = {
   postep() {
     const cards = Object.values(st.cards), known = cards.filter(c => c.b >= 3).length, done = LESSONS.filter((_, i) => stepOf(i) === 4).length, s = streak();
     return `<header class="top"><div class="in"><h1 style="margin-bottom:26px">Postęp</h1><div class="figs">
-      <div><b>${s}</b><span>${plural(s, 'dzień', 'dni', 'dni')} z rzędu</span></div><div><b>${done}</b><span>${plural(done, 'ukończona lekcja', 'ukończone lekcje', 'ukończonych lekcji')}</span></div><div><b>${known}</b><span>${plural(known, 'zwrot', 'zwroty', 'zwrotów')} w pamięci, z ${cards.length} poznanych</span></div></div></div></header>
+      <div><b>${s}</b><span>${plural(s, 'dzień', 'dni', 'dni')} z rzędu</span></div><div><b>${done}</b><span>${plural(done, 'ukończona lekcja', 'ukończone lekcje', 'ukończonych lekcji')}</span></div><div><b>${known}</b><span>dobrze zapamiętane, z ${cards.length} poznanych</span></div></div></div></header>
       <div class="in"><section><h2>Ostatnie 7 dni</h2><ol class="week">${[-6, -5, -4, -3, -2, -1, 0].map(i => { const d = new Date(); d.setDate(d.getDate() + i); const ok = st.days.includes(day(i)); return `<li class="${ok ? 'on' : ''}"><i class="screw"></i>${['nd', 'pn', 'wt', 'śr', 'czw', 'pt', 'sb'][d.getDay()]}<span class="sr">${ok ? ', była nauka' : ', bez nauki'}</span></li>`; }).join('')}</ol></section>
       <section><h2>Tematy</h2>${Object.entries(TOPICS).map(([t, [n, c]]) => {
         const a = LESSONS.map((L, i) => L.topic === t ? stepOf(i) : -1).filter(x => x >= 0), k = a.filter(x => x === 4).length;
@@ -200,7 +200,7 @@ const stepViews = [
   },
   () => { // słówka
     const x = LESSONS[S.l].words[S.items[S.i]];
-    return `<p class="word gap" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}${sayBtns(plain(x.ex))}</div>
+    return `<p class="word gap" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}${synth ? `<div class="say"><button data-a="say" data-t="${esc(plain(x.ex))}">${SPK}Całe zdanie</button></div>` : ''}</div>
       <div class="row act">${S.i ? '<button class="alt" data-a="back">Wstecz</button>' : ''}<button class="go" data-a="fwd">Dalej</button></div>`;
   },
   () => { // dialog
@@ -217,7 +217,7 @@ const stepViews = [
       <form id="f" class="gap"><input id="typed" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Brakujące słowa" value="${esc(A ? A.v : S.typed)}" ${A ? 'disabled' : ''}>${A ? '' : '<button class="go" style="margin-top:12px">Sprawdź</button>'}</form>`;
     if (it.k === 'order') h = `<p class="note">Ułóż zdanie ze słów</p><h2 class="gap">${esc(it.q)}</h2><div class="chips ans" lang="en">${S.put.map((n, i) => `<button data-a="unput" data-i="${i}" ${A ? 'disabled' : ''}>${esc(it.w[n])}</button>`).join('')}</div>
       <div class="chips" lang="en">${it.w.map((w, n) => S.put.includes(n) ? '' : `<button data-a="put" data-i="${n}">${esc(w)}</button>`).join('')}</div>${A ? '' : `<div class="act"><button class="go" data-a="order" ${S.put.length < it.w.length ? 'disabled' : ''}>Sprawdź</button></div>`}`;
-    if (A) h += `<div class="res ${A.ok ? 'y' : 'n'}" role="status"><b>${A.ok ? 'Dobrze' : 'Prawie'}</b>${A.ok ? '' : `Poprawnie: <span lang="en">${esc(it.full || it.a + '.')}</span> Spróbujesz jeszcze raz na końcu.`}</div><div class="act"><button class="go" data-a="fwd">Dalej</button></div>`;
+    if (A) h += `<div class="res ${A.ok ? 'y' : 'n'}" role="status"><b>${A.ok ? 'Dobrze' : 'Nie tym razem'}</b>${A.ok ? '' : `Poprawnie: <span lang="en">${esc(it.full || it.a + '.')}</span> Spróbujesz jeszcze raz na końcu.`}</div><div class="act"><button class="go" data-a="fwd">Dalej</button></div>`;
     return h;
   },
   () => { // mówienie

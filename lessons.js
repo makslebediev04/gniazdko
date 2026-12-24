@@ -657,7 +657,7 @@ const LESSONS_SRC = `
 = to settle in | zadomowić się | It took me a month to *settle in*.
 = to be used to | być przyzwyczajonym do | I'm *used to* cold winters.
 = homesick | stęskniony za domem | I sometimes feel *homesick*.
-= to end up | wylądować gdzieś, skończyć jako | How did you *end up* in Norway?
+= to end up | wylądować gdzieś, skończyć jako | We got lost and *ended up* in Sweden.
 = to get on with | dogadywać się z | I *get on with* everyone in the team.
 > Kolega | Your English is good. Where are you from? | Dobrze mówisz po angielsku. Skąd jesteś?
 > Ty | Thanks, I'm still learning. I'm originally from Poland. | Dzięki, ciągle się uczę. Pochodzę z Polski.
@@ -695,7 +695,7 @@ const LESSONS_SRC = `
 = to break up | przerywać (o połączeniu) | You're *breaking up*, I can't hear you.
 = to put someone through | połączyć z kimś | I'll *put you through* to the office.
 = to get hold of | złapać kogoś, skontaktować się | I can't *get hold of* the manager.
-= to speak up | mówić głośniej | Could you *speak up* a bit?
+= to speak up | mówić głośniej | You'll have to *speak up*, the fan is on.
 = to spell | przeliterować | Can you *spell* your surname, please?
 > Biuro | Good morning, how can I help? | Dzień dobry, w czym mogę pomóc?
 > Ty | Hello, I'm trying to get hold of Kari from the pay office. | Dzień dobry, próbuję złapać Kari z działu płac.
@@ -713,7 +713,7 @@ const LESSONS_SRC = `
 = to call it a day | kończyć na dziś | It's late, let's *call it a day*.
 = to get the hang of | złapać, o co chodzi, nabrać wprawy | You'll soon *get the hang of* it.
 = you're kidding | żartujesz | They cancelled it again? *You're kidding!*
-= to pull someone's leg | wkręcać kogoś, nabierać | Relax, I'm just *pulling your leg*.
+= to pull someone's leg | wkręcać kogoś, nabierać | Is that true, or are you *pulling my leg*?
 = to be fed up with | mieć czegoś dość | I'm *fed up with* this rain.
 = fingers crossed | trzymam kciuki | The test is tomorrow, *fingers crossed*.
 > Kolega | The boss says we're working on Christmas Day. | Szef mówi, że w Boże Narodzenie pracujemy.
