@@ -5,14 +5,14 @@
 // ? pytanie | dobra odpowiedź | zła | zła
 // Kolejność lekcji i słówek jest kluczem zapisanego postępu: nowe dopisuj na końcu.
 const LESSONS_SRC = `
-# praca | Pierwszy dzień na budowie | Meldujesz się na bramie i przechodzisz szkolenie wstępne.
+# praca | Pierwszy dzień na budowie | Zgłaszasz się na bramie i dowiadujesz się, gdzie jest szkolenie.
 = site induction | szkolenie wstępne na budowie | Everyone must complete the *site induction* before starting work.
 = sign in | wpisać się na listę, zameldować się | Please *sign in* at the gate every morning.
 = PPE | środki ochrony indywidualnej | You can't enter the data hall without full *PPE*.
 = hard hat | kask ochronny | Your *hard hat* has to be worn at all times.
 = muster point | punkt zbiórki | If the alarm goes off, walk to the *muster point*.
 = subcontractor | podwykonawca | We work for an electrical *subcontractor*.
-= to be in charge of | odpowiadać za, kierować | Who *is in charge of* the electrical team?
+= to be in charge of | odpowiadać za, kierować | Anna *is in charge of* safety on this site.
 > Ochrona | Good morning. Is this your first day on site? | Dzień dobry. To pana pierwszy dzień na budowie?
 > Ty | Yes, it is. I'm an electrician with the electrical subcontractor. | Tak. Jestem elektrykiem u podwykonawcy elektrycznego.
 > Ochrona | Fine. Can I see your ID and your HMS card, please? | Dobrze. Mogę zobaczyć dowód i kartę HMS?
@@ -24,7 +24,7 @@ const LESSONS_SRC = `
 ? What does the electrician still need? | A hi-vis vest | A hard hat | Safety boots
 ? Where is the muster point? | Next to the main gate | In the blue cabin | In the data hall
 
-# silownia | Zapisujesz się na siłownię | Pytasz w recepcji o karnet na czas kontraktu.
+# silownia | Zapisujesz się na siłownię | Szukasz karnetu na kilka miesięcy, bez długiej umowy.
 = membership | karnet, członkostwo | I'd like a *membership* for three months.
 = joining fee | opłata wpisowa | Is there a *joining fee*?
 = notice period | okres wypowiedzenia | The *notice period* is one month.
@@ -35,11 +35,11 @@ const LESSONS_SRC = `
 > Recepcja | Hi there! How can I help you? | Cześć! W czym mogę pomóc?
 > Ty | Hi. I'm working here for a few months and I'm looking for a gym. | Cześć. Pracuję tu przez kilka miesięcy i szukam siłowni.
 > Recepcja | Great. We have a monthly membership with no long contract. | Świetnie. Mamy karnet miesięczny bez długiej umowy.
-> Ty | That sounds good. Is there a joining fee or a notice period? | Brzmi dobrze. Jest wpisowe albo okres wypowiedzenia?
+> Ty | That sounds good. Is there a joining fee or a notice period? | Brzmi nieźle. Płaci się wpisowe? Jest okres wypowiedzenia?
 > Recepcja | There's no joining fee, but the notice period is one month. | Wpisowego nie ma, ale okres wypowiedzenia to miesiąc.
 > Ty | I travel home every few weeks. Can I freeze my membership then? | Co kilka tygodni wracam do domu. Mogę wtedy zawiesić karnet?
 > Recepcja | Yes, for up to thirty days a year. Just send us an email. | Tak, do trzydziestu dni w roku. Wystarczy wysłać nam maila.
-> Ty | Perfect. I start work early, so what are your opening hours? | Idealnie. Zaczynam pracę wcześnie, więc jakie macie godziny otwarcia?
+> Ty | Perfect. I start work early, so what are your opening hours? | Świetnie. Wcześnie zaczynam pracę, więc od której jest otwarte?
 ? How long is the notice period? | One month | Thirty minutes | There isn't one
 ? Why does he want to freeze his membership? | He goes home every few weeks | He is injured | The gym is too expensive
 
@@ -62,7 +62,7 @@ const LESSONS_SRC = `
 ? Why is corridor B closed? | There is overhead work | The permit has expired | The cables are missing
 ? What will the team do while they wait? | Go through the risk assessment | Pull cables in corridor B | Have lunch
 
-# odzywianie | Zakupy po pracy | Szukasz w sklepie czegoś z dużą ilością białka.
+# odzywianie | Zakupy po pracy | Twojego serka zabrakło, więc szukasz czegoś innego z białkiem.
 = aisle | alejka w sklepie | The rice is in *aisle* four.
 = cottage cheese | serek wiejski | *Cottage cheese* is cheap and full of protein.
 = wholegrain | pełnoziarnisty | I prefer *wholegrain* bread.
@@ -100,26 +100,26 @@ const LESSONS_SRC = `
 ? What kind of lugs does he need? | Copper lugs for 95 mm² | Aluminium lugs for 95 mm² | Copper lugs for 12 mm²
 ? When must he return the battery? | Before the end of the shift | Next month | He can keep it
 
-# podroze | Na lotnisku | Lecisz do pracy z narzędziami w bagażu.
+# podroze | Na lotnisku | Walizka z narzędziami waży za dużo.
 = hold luggage | bagaż rejestrowany | My tools are in my *hold luggage*.
 = boarding pass | karta pokładowa | May I see your *boarding pass*?
 = overweight | z nadwagą | Your suitcase is two kilos *overweight*.
 = aisle seat | miejsce przy przejściu | I'd prefer an *aisle seat*, please.
 = connecting flight | lot z przesiadką, kolejny lot | I have a *connecting flight* in Oslo.
 = gate | wyjście do samolotu | Boarding starts at *gate* 32.
-= power bank | powerbank | A *power bank* must go in your hand luggage.
+= to board | wchodzić na pokład | We start to *board* in ten minutes.
 > Obsługa | Good morning. Are you checking in any bags? | Dzień dobry. Nadaje pan jakiś bagaż?
-> Ty | Yes, one. It's a bit heavy because I've got work tools inside. | Tak, jeden. Jest trochę ciężki, bo mam w nim narzędzia.
+> Ty | Yes, one. It's a bit heavy because I've got work tools inside. | Tak, jeden. Trochę waży, bo mam w nim narzędzia.
 > Obsługa | It's two kilos overweight, I'm afraid. | Niestety ma dwa kilo nadwagi.
 > Ty | Can I move something to my hand luggage instead of paying? | Mogę przełożyć coś do podręcznego, zamiast płacić?
 > Obsługa | Of course, but no tools or blades. And are there any batteries in the case? | Oczywiście, ale bez narzędzi i ostrzy. A są w walizce jakieś baterie?
 > Ty | My power bank is in my backpack. I'll move my boots and a jacket. | Powerbank mam w plecaku. Przełożę buty i kurtkę.
-> Obsługa | Perfect, now it's fine. You have a connecting flight in Oslo, right? | Idealnie, teraz jest w porządku. Ma pan przesiadkę w Oslo, tak?
+> Obsługa | Perfect, now it's fine. You have a connecting flight in Oslo, right? | Świetnie, teraz waga się zgadza. Ma pan przesiadkę w Oslo, tak?
 > Ty | Yes. Do I have to collect my bag there, or does it go straight through? | Tak. Muszę tam odebrać bagaż, czy leci od razu dalej?
 ? What is the problem with the suitcase? | It is too heavy | It is damaged | It has a battery inside
 ? What does he move to his hand luggage? | Boots and a jacket | Tools and blades | A power bank
 
-# praca | Koryta i trasy kablowe | Ustalasz z inną ekipą, kto pierwszy montuje swoje instalacje.
+# praca | Koryta i trasy kablowe | Rura hydraulików koliduje z Waszym korytem kablowym.
 = cable tray | koryto kablowe | The *cable tray* runs along the whole corridor.
 = conduit | rura osłonowa | Run these wires through a metal *conduit*.
 = bracket | wspornik | Each *bracket* must be fixed with two anchors.
@@ -163,7 +163,7 @@ const LESSONS_SRC = `
 = dead | bez napięcia | Prove that the circuit is *dead*.
 = lockout tagout | blokada i oznakowanie (LOTO) | We always follow the *lockout tagout* procedure.
 = padlock | kłódka | Everyone puts their own *padlock* on the breaker.
-= voltage tester | próbnik napięcia | Check the *voltage tester* on a known live source first.
+= voltage tester | próbnik napięcia | Every electrician needs a reliable *voltage tester*.
 = to re-energise | ponownie załączyć zasilanie | Nobody may *re-energise* the panel without my approval.
 > Brygadzista | Is the circuit isolated? | Czy obwód jest odłączony?
 > Ty | The breaker is off and locked. My padlock and tag are on it. | Wyłącznik jest wyłączony i zablokowany. Jest na nim moja kłódka i zawieszka.
@@ -176,9 +176,9 @@ const LESSONS_SRC = `
 ? What does he check the tester on first? | A known live source | The isolated circuit | The padlock
 ? Where does the second supply come from? | The UPS | The neutral | Another padlock
 
-# podroze | Hotel i zakwaterowanie | W pokoju coś nie działa i prosisz o pomoc.
+# podroze | Hotel i zakwaterowanie | W pokoju jest zimno, a wstajesz o piątej.
 = booking | rezerwacja | I have a *booking* under the name of the company.
-= heating | ogrzewanie | The *heating* in my room isn't working.
+= heating | ogrzewanie | Can you turn the *heating* up a little?
 = invoice | faktura | Could you send the *invoice* to my employer?
 = to check out | wymeldować się | I need to *check out* before six.
 = laundry | pralnia, pranie | Is there a *laundry* in the building?
@@ -198,7 +198,7 @@ const LESSONS_SRC = `
 # praca | Rozdzielnica i szyny | Montujecie rozdzielnicę główną i sprawdzacie połączenia.
 = switchgear | rozdzielnica, aparatura rozdzielcza | The new *switchgear* arrives on Thursday.
 = busbar | szyna prądowa | Clean the *busbar* before you make the joint.
-= circuit breaker | wyłącznik nadprądowy | Which *circuit breaker* feeds this panel?
+= circuit breaker | wyłącznik, bezpiecznik automatyczny | Which *circuit breaker* feeds this panel?
 = to tighten | dokręcić | *Tighten* the bolts to the value in the manual.
 = rated current | prąd znamionowy | The *rated current* of this breaker is 2500 amps.
 = terminal | zacisk | One wire has come out of the *terminal*.
@@ -214,14 +214,14 @@ const LESSONS_SRC = `
 ? Where does the torque value come from? | The manufacturer's manual | The engineer's memory | The paint marker
 ? What was damaged? | An enclosure door | A busbar | The torque wrench
 
-# odzywianie | Zamawianie w restauracji | Pytasz o skład dania i prosisz o zmianę.
+# odzywianie | Zamawianie w restauracji | Zamawiasz dorsza i prosisz o sos osobno.
 = starter | przystawka | Would you like a *starter*?
 = main course | danie główne | For the *main course* I'll have the cod.
 = side dish | dodatek do dania | Potatoes come as a *side dish*.
 = to swap | zamienić | Can I *swap* the fries for a salad?
 = grilled | grillowany | I'd like the *grilled* chicken, please.
-= allergy | alergia | Do you have any *allergies*?
-= bill | rachunek | Could we have the *bill*, please?
+= still water | woda niegazowana | A bottle of *still water*, please.
+= bill | rachunek | Let's split the *bill*.
 > Kelner | Are you ready to order? | Czy mogę przyjąć zamówienie?
 > Ty | Almost. What does the cod come with? | Prawie. Z czym jest podawany dorsz?
 > Kelner | With boiled potatoes, carrots and a butter sauce. | Z gotowanymi ziemniakami, marchewką i sosem maślanym.
@@ -252,7 +252,7 @@ const LESSONS_SRC = `
 ? What is wrong? | One cable is missing | The drawing is out of date | The panel is broken
 ? What does the electrician ask for? | A written answer | A new panel | More people
 
-# silownia | Rozmowa z trenerem | Mówisz o celach i bólu barku.
+# silownia | Rozmowa z trenerem | Ustalasz plan treningu mimo bolącego barku.
 = goal | cel | My *goal* is to get stronger, not bigger.
 = to lose weight | schudnąć | I'd like to *lose weight* before summer.
 = sore | obolały | My legs are still *sore* from Monday.
@@ -267,8 +267,8 @@ const LESSONS_SRC = `
 > Trener | Forty-five minutes is enough. Any injuries I should know about? | Czterdzieści pięć minut wystarczy. Masz jakieś kontuzje, o których powinienem wiedzieć?
 > Ty | My right shoulder hurts, because I often work with my arms above my head. | Boli mnie prawy bark, bo często pracuję z rękami nad głową.
 > Trener | Then we'll skip the overhead press for now. You should have a physio look at it. | To na razie odpuścimy wyciskanie nad głowę. Powinien to obejrzeć fizjoterapeuta.
-> Ty | Good point. What should I do on the days when I'm really tired? | Słuszna uwaga. Co mam robić w dni, kiedy jestem naprawdę zmęczony?
-? How often can he train? | Three times a week | Every day | Ten hours a week
+> Ty | Good point. What should I do on the days when I'm really tired? | Racja. A co robić w dni, kiedy naprawdę padam ze zmęczenia?
+? How long will each session be? | Forty-five minutes | Three hours | Ten hours
 ? Why does his shoulder probably hurt? | He works with his arms above his head | He fell at the gym | He sleeps badly
 
 # praca | Zasilanie awaryjne: UPS | Pytasz technika, jak działa system podtrzymania.
@@ -278,7 +278,7 @@ const LESSONS_SRC = `
 = backup time | czas podtrzymania | The *backup time* is about five minutes at full load.
 = load | obciążenie | What's the maximum *load* on this circuit?
 = redundancy | nadmiarowość, redundancja | *Redundancy* means that one unit can fail safely.
-= bypass | obejście, bypass | Switch the UPS to *bypass* before maintenance.
+= downtime | przestój | One hour of *downtime* costs a fortune.
 > Ty | Can you explain how the backup system works here? | Możesz wyjaśnić, jak działa tu system awaryjny?
 > Technik | Sure. If the grid fails, the UPS takes over immediately. | Jasne. Jeśli padnie sieć, UPS od razu przejmuje zasilanie.
 > Ty | And how long can the batteries carry the load? | A jak długo akumulatory utrzymają obciążenie?
@@ -290,12 +290,12 @@ const LESSONS_SRC = `
 ? What do the batteries give time for? | The generators to start | The servers to shut down | The technician to arrive
 ? What does "N plus one" mean here? | There is one spare unit | There is one battery | One unit is always broken
 
-# podroze | Opóźniony lot | Spóźnisz się do pracy, więc pytasz i dzwonisz.
+# podroze | Opóźniony lot | Przez śnieg nie zdążysz na przesiadkę.
 = delayed | opóźniony | My flight is *delayed* by three hours.
 = cancelled | odwołany | All flights to Bergen are *cancelled*.
 = to miss | spóźnić się na, przegapić | I'm going to *miss* my connection.
 = to rebook | zmienić rezerwację | Could you *rebook* me on the next flight?
-= voucher | bon | They gave us a food *voucher*.
+= to claim | ubiegać się o coś | You can *claim* compensation for a long delay.
 = due to | z powodu | The flight is late *due to* heavy snow.
 = to let someone know | dać komuś znać | I'll *let you know* when I land.
 > Ty | Excuse me, is there any news about the flight to Oslo? | Przepraszam, wiadomo coś o locie do Oslo?
@@ -309,7 +309,7 @@ const LESSONS_SRC = `
 ? Why is the flight delayed? | Because of snow | Because of a strike | Because of a technical fault
 ? What does he need for his employer? | A written confirmation | A food voucher | A new ticket
 
-# praca | Zgłaszanie usterki | Zabezpieczenie wyłącza się i opisujesz objawy.
+# praca | Zgłaszanie usterki | Zabezpieczenie ciągle wybija. Opisujesz objawy kierownikowi.
 = fault | usterka | There's a *fault* on circuit twelve.
 = to trip | zadziałać, wybić (o zabezpieczeniu) | The breaker *trips* every time we switch it on.
 = RCD | wyłącznik różnicowoprądowy | The *RCD* trips when it rains.
@@ -328,7 +328,7 @@ const LESSONS_SRC = `
 ? When did the fault start? | After the new lights were installed | After lunch | Last week
 ? Why does he suspect a short circuit? | The breaker trips immediately | The cable is wet | The lights are too bright
 
-# odzywianie | Etykiety i składniki | Porównujesz produkty z kolegą.
+# odzywianie | Etykiety i składniki | Tłumaczysz koledze, dlaczego baton „fitness” to ściema.
 = ingredients | składniki | Read the list of *ingredients* first.
 = to contain | zawierać | This bar *contains* nuts and milk.
 = added sugar | dodany cukier | I avoid drinks with *added sugar*.
@@ -347,8 +347,8 @@ const LESSONS_SRC = `
 ? How much sugar is in one serving of the bar? | Thirty grams | Ten grams | Three grams
 ? What does he eat for lunch? | Rice with chicken | Oats with nuts | A protein bar
 
-# praca | Agregaty prądotwórcze | Przygotowujecie test uruchomienia generatora.
-= generator | agregat prądotwórczy, generator | The diesel *generator* starts automatically.
+# praca | Agregaty prądotwórcze | Zaraz test agregatu. Sprawdzacie, czy wszystko gotowe.
+= on standby | w gotowości | The second generator is *on standby*.
 = transfer switch | przełącznik zasilania (SZR) | The *transfer switch* changes over to the generator.
 = fuel tank | zbiornik paliwa | The *fuel tank* is only half full.
 = exhaust | spaliny, wydech | Keep the *exhaust* area clear.
@@ -369,7 +369,7 @@ const LESSONS_SRC = `
 # podroze | Wynajem samochodu | Odbierasz auto i sprawdzasz warunki.
 = driving licence | prawo jazdy | I need your *driving licence* and a credit card.
 = deposit | kaucja, depozyt | The *deposit* is returned after seven days.
-= insurance excess | udział własny w szkodzie | How high is the *insurance excess*?
+= insurance excess | udział własny w szkodzie | A lower *insurance excess* costs more per day.
 = scratch | rysa | There's a *scratch* on the rear door.
 = to return | zwrócić | I'll *return* the car on Friday evening.
 = studded tyres | opony z kolcami | In winter the car comes with *studded tyres*.
@@ -385,7 +385,7 @@ const LESSONS_SRC = `
 ? What does he ask her to add to the form? | A scratch | A second driver | A charging cable
 ? How should the car be returned? | At least half charged | Fully charged | With winter tyres
 
-# praca | Hala serwerowa | Podłączacie zasilanie szaf z serwerami AI.
+# praca | Hala serwerowa | Podłączasz zasilanie szaf z serwerami AI.
 = server rack | szafa serwerowa | Each *server rack* has two power feeds.
 = data hall | hala serwerowa | No food or drink in the *data hall*.
 = PDU | listwa zasilająca w szafie, jednostka dystrybucji mocy | Plug the server into both *PDUs*.
@@ -423,26 +423,26 @@ const LESSONS_SRC = `
 ? When is the pain sharp? | When he bends down | When he sleeps | When he walks
 ? What is he not allowed to do this week? | Heavy lifting | Any work | Walking
 
-# praca | Chłodzenie i inne branże | Współpracujesz z ekipą od chłodzenia.
+# praca | Chłodzenie i inne branże | Druga ekipa chce puścić wodę nad otwartymi rozdzielnicami.
 = cooling | chłodzenie | Without *cooling*, the servers overheat in minutes.
 = liquid cooling | chłodzenie cieczą | *Liquid cooling* takes heat straight from the chips.
 = chiller | agregat wody lodowej, chiller | The *chiller* is on the roof.
-= pump | pompa | Each *pump* needs its own supply.
+= valve | zawór | Close the *valve* before you remove the pipe.
 = leak | wyciek | We found a small *leak* under the pipe.
 = to overheat | przegrzać się | The motor may *overheat* if the fan stops.
-= sensor | czujnik | The leak *sensor* sends a signal to the control room.
+= to drain | spuścić wodę, opróżnić | They have to *drain* the system first.
 > Monter | We're going to fill the cooling pipes this afternoon. | Po południu będziemy napełniać rury chłodzenia.
 > Ty | Which ones? Our open panels are right under that section. | Które? Nasze otwarte rozdzielnice są dokładnie pod tym odcinkiem.
 > Monter | The whole west side. Is that a problem? | Całą stronę zachodnią. To problem?
 > Ty | Yes, if there's a leak, water will go straight into the electrics. | Tak, przy wycieku woda poleci prosto na instalację elektryczną.
-> Monter | Good point. How long do you need to close everything? | Racja. Ile potrzebujecie, żeby wszystko zamknąć?
+> Monter | Good point. How long do you need to close everything? | Racja. Ile czasu potrzebujecie, żeby wszystko pozamykać?
 > Ty | About two hours. We also have to connect the leak sensors first. | Około dwóch godzin. Musimy też najpierw podłączyć czujniki wycieku.
 > Monter | Fine, let's move the filling to four o'clock. | Dobrze, przesuńmy napełnianie na szesnastą.
 > Ty | Thanks. I'll call you as soon as the panels are closed and covered. | Dzięki. Zadzwonię, jak tylko rozdzielnice będą zamknięte i przykryte.
 ? What is the electrician worried about? | A water leak above open panels | Too little cooling | A broken chiller
 ? What time will they start filling now? | At four | At two | Tomorrow morning
 
-# odzywianie | Gotowanie na cały tydzień | Dzielisz kuchnię ze współlokatorem i planujesz posiłki.
+# odzywianie | Gotowanie na cały tydzień | Gotujesz na zapas, a współlokator dopytuje.
 = to meal prep | przygotowywać posiłki na zapas | I *meal prep* every Sunday.
 = leftovers | resztki, jedzenie z poprzedniego dnia | We can eat the *leftovers* tomorrow.
 = frying pan | patelnia | Who left the dirty *frying pan* in the sink?
@@ -450,11 +450,11 @@ const LESSONS_SRC = `
 = to chop | pokroić, posiekać | *Chop* the onions and peppers first.
 = freezer | zamrażarka | There's no space left in the *freezer*.
 = container | pojemnik | I need five plastic *containers*.
-> Współlokator | Wow, that's a lot of food. Are you having a party? | Wow, ile jedzenia. Robisz imprezę?
+> Współlokator | Wow, that's a lot of food. Are you having a party? | Ale góra jedzenia. Robisz imprezę?
 > Ty | No, I'm preparing meals for the whole week. | Nie, przygotowuję posiłki na cały tydzień.
 > Współlokator | Smart. Eating out here costs a fortune. | Sprytne. Jedzenie na mieście kosztuje tu majątek.
 > Ty | Exactly. This way I spend half as much and eat better. | Dokładnie. Tak wydaję o połowę mniej i jem lepiej.
-> Współlokator | What are you making? | Co robisz?
+> Współlokator | What are you making? | Co gotujesz?
 > Ty | Chicken with peppers in the oven, and a big pot of rice. | Kurczaka z papryką w piekarniku i duży garnek ryżu.
 > Współlokator | Does it stay fresh for five days? | Wytrzyma pięć dni?
 > Ty | I keep three portions in the fridge and put the rest in the freezer. | Trzy porcje trzymam w lodówce, a resztę wkładam do zamrażarki.
@@ -469,7 +469,7 @@ const LESSONS_SRC = `
 = to exceed | przekraczać | The value must not *exceed* the limit.
 = test report | protokół pomiarowy | Sign the *test report* and attach the results.
 = calibrated | skalibrowany | Is this meter *calibrated*?
-> Inspektor | Can you take me through the test results? | Może mnie pan przeprowadzić przez wyniki pomiarów?
+> Inspektor | Can you take me through the test results? | Może mi pan omówić wyniki pomiarów?
 > Ty | Sure. We checked continuity first, and then the insulation resistance. | Jasne. Najpierw sprawdziliśmy ciągłość, a potem rezystancję izolacji.
 > Inspektor | This reading on cable nine is much lower than the others. | Ten odczyt na kablu dziewiątym jest dużo niższy od pozostałych.
 > Ty | Yes, we noticed that too. The cable end was damp, so we dried it. | Tak, też to zauważyliśmy. Koniec kabla był wilgotny, więc go osuszyliśmy.
@@ -480,7 +480,7 @@ const LESSONS_SRC = `
 ? Why was the first reading low? | The cable end was damp | The meter was broken | The wrong cable was tested
 ? Where is the calibration certificate? | Attached to the report | At the office | It is lost
 
-# podroze | Zwiedzanie w wolny weekend | Pytasz miejscowych o góry i pogodę.
+# podroze | Wolny weekend w górach | Pytasz miejscowego, gdzie pójść w góry.
 = hike | piesza wycieczka | It's a four-hour *hike* to the top.
 = view | widok | The *view* from the top is amazing.
 = weather forecast | prognoza pogody | Check the *weather forecast* before you go.
@@ -499,7 +499,7 @@ const LESSONS_SRC = `
 ? How can he get to the trail without a car? | By ferry and bus | By train | On foot from the hotel
 ? What should he do before he goes? | Check the forecast | Buy a ticket online | Hire a guide
 
-# praca | Problem z terminem | Prosisz kierownika o ludzi i materiał.
+# praca | Problem z terminem | Nie zdążycie do piątku i mówisz o tym kierownikowi.
 = deadline | termin końcowy | We won't meet the *deadline* without more people.
 = delivery | dostawa | The *delivery* has been postponed again.
 = to postpone | przełożyć, odroczyć | Can we *postpone* the inspection?
@@ -522,7 +522,7 @@ const LESSONS_SRC = `
 = to stay in shape | trzymać formę | I train to *stay in shape*.
 = to skip | opuścić, pominąć | I never *skip* leg day.
 = habit | nawyk | It takes time to build a *habit*.
-= progress | postępy | I write down my weights to see my *progress*.
+= willpower | silna wola | You need more than *willpower*.
 = to give up | poddać się, zrezygnować | Don't *give up* after two weeks.
 = exhausted | wykończony | I'm *exhausted* after a night shift.
 = consistent | regularny, konsekwentny | Being *consistent* matters more than being perfect.
@@ -537,7 +537,7 @@ const LESSONS_SRC = `
 ? Why doesn't he go home before training? | He would stay on the sofa | He lives too far away | He trains during work
 ? What does he say is most important? | Being consistent | Lifting heavy | Training every day
 
-# praca | Uruchomienie i lista poprawek | Odbiór: przechodzicie obiekt z klientem.
+# praca | Odbiór i lista poprawek | Przed odbiorem omawiasz z klientem ostatnie poprawki.
 = commissioning | uruchomienie, rozruch | *Commissioning* starts next week.
 = snag list | lista usterek do poprawy | There are only six items on the *snag list*.
 = handover | przekazanie obiektu | The *handover* is planned for March.
@@ -556,7 +556,7 @@ const LESSONS_SRC = `
 ? How many items are still open? | Two | Ten | Twelve
 ? Why does one section stay locked? | A cover plate is missing | A label is wrong | The client lost the key
 
-# praca | Przekazanie zmiany | Tłumaczysz następnej ekipie, co zostało zrobione.
+# praca | Przekazanie zmiany | Mówisz następnej zmianie, co zrobione i na co uważać.
 = shift | zmiana | The night *shift* takes over at seven.
 = to take over | przejąć | Who will *take over* from you?
 = to leave off | przerwać, skończyć w danym miejscu | Start where we *left off*.
@@ -574,16 +574,168 @@ const LESSONS_SRC = `
 > Ty | It is. Come with me, I'll take mine off and you can put yours on. | Jest. Chodź ze mną, zdejmę swoją, a ty założysz swoją.
 ? How many racks are still to be connected? | Four | Eight | Nine
 ? Which side is live? | Side B | Side A | Neither side
+
+# rozmowy | Pogawędka przy kawie | Poniedziałek rano, zagaduje Cię kolega z ekipy.
+= How's it going? | Co słychać? | Hi Tom, *how's it going?*
+= can't complain | nie narzekam | Work is busy, but I *can't complain*.
+= to be up to | porabiać, robić | What are you *up to* this weekend?
+= to look forward to | nie móc się doczekać | I *look forward to* going home.
+= to catch up | nadrobić zaległości w rozmowie | Let's *catch up* over lunch.
+= by the way | a przy okazji | *By the way*, your phone rang earlier.
+= to take it slow | nie spieszyć się, zwolnić | On Sundays I like to *take it slow*.
+> Kolega | Morning! How's it going? | Cześć! Co słychać?
+> Ty | Can't complain. I finally got some sleep. How about you? | Nie narzekam. W końcu się wyspałem. A u ciebie?
+> Kolega | Tired. The kids were up at five. What were you up to at the weekend? | Padam. Dzieci wstały o piątej. Co porabiałeś w weekend?
+> Ty | Not much. I called my family and watched the match. | Nic wielkiego. Zadzwoniłem do rodziny i obejrzałem mecz.
+> Kolega | Oh, was it any good? I missed it. | I co, dobry był? Mnie ominął.
+> Ty | The first half was boring, but the ending was great. | Pierwsza połowa nudna, ale końcówka świetna.
+> Kolega | By the way, a few of us are going bowling on Friday. Do you fancy it? | A przy okazji, w piątek idziemy paczką na kręgle. Masz ochotę?
+> Ty | Sounds fun, count me in. I look forward to it. | Brzmi fajnie, piszę się. Już się cieszę.
+? Why is the colleague tired? | His children woke up early | He watched the match | He worked at the weekend
+? What are they planning for Friday? | Bowling | A football match | A family dinner
+
+# rozmowy | Gdy czegoś nie dosłyszysz | Hałas, szybka mowa i mocny akcent. Dopytujesz bez wstydu.
+= to catch | dosłyszeć, zrozumieć | Sorry, I didn't *catch* your name.
+= in other words | innymi słowy | *In other words*, we have to start again.
+= to go over | omówić jeszcze raz, przejść przez coś | Can we *go over* the plan once more?
+= to figure out | rozgryźć, dojść do czegoś | I can't *figure out* what he wants.
+= to point out | zwrócić na coś uwagę | Thanks for *pointing that out*.
+= to get it wrong | źle coś zrozumieć, pomylić się | I don't want to *get it wrong*.
+= to make sure | upewnić się | I just want to *make sure*.
+> Kolega | So the blokes from upstairs want it shifted before they knock off. | No i chłopaki z góry chcą, żeby to przesunąć, zanim skończą robotę.
+> Ty | Sorry, I didn't catch that. It's really loud in here. | Sorry, nie dosłyszałem. Strasznie tu głośno.
+> Kolega | They want this cabinet moved before the end of the day. | Chcą, żeby tę szafę przestawić przed końcem dnia.
+> Ty | Just to make sure, do you mean the grey one by the door? | Tylko się upewnię, chodzi o tę szarą przy drzwiach?
+> Kolega | No, the tall one behind you. | Nie, o tę wysoką za tobą.
+> Ty | Good thing I asked. And what does "knock off" mean? | Dobrze, że zapytałem. A co znaczy „knock off”?
+> Kolega | It means finish work. Sorry, I talk too fast. | Kończyć robotę. Sorry, mówię za szybko.
+> Ty | No problem, I learn something new every day. | Nie szkodzi, codziennie uczę się czegoś nowego.
+? What has to be moved? | The tall cabinet | The grey cabinet | The door
+? What does "knock off" mean here? | To finish work | To hit something | To break something
+
+# rozmowy | Masz inne zdanie | Nie zgadzasz się z kolegą, ale bez kłótni.
+= to be fair | uczciwie mówiąc | *To be fair*, he did warn us.
+= to see someone's point | rozumieć czyjś argument | I *see your point*, but it's too risky.
+= as far as I know | o ile wiem | *As far as I know*, the shop is closed.
+= it depends on | to zależy od | *It depends on* the weather.
+= to make sense | mieć sens | That doesn't *make sense* to me.
+= on the other hand | z drugiej strony | *On the other hand*, it saves time.
+= to change your mind | zmienić zdanie | What made you *change your mind*?
+> Kolega | I think we should start from the far end of the corridor. | Moim zdaniem powinniśmy zacząć od końca korytarza.
+> Ty | I'm not so sure. We'd have to carry everything twice. | Nie jestem przekonany. Musielibyśmy wszystko nosić dwa razy.
+> Kolega | Maybe, but nobody would be in our way there. | Może, ale nikt by nam tam nie przeszkadzał.
+> Ty | I see your point. On the other hand, the lights don't work there yet. | Rozumiem, o co ci chodzi. Z drugiej strony nie ma tam jeszcze światła.
+> Kolega | Oh, I didn't know that. As far as I knew, they were fixed on Monday. | O, nie wiedziałem. O ile mi było wiadomo, naprawili je w poniedziałek.
+> Ty | Only half of them. What if we start here and swap after lunch? | Tylko połowę. A może zaczniemy tutaj i zamienimy się po obiedzie?
+> Kolega | That makes sense. You've changed my mind. | To ma sens. Przekonałeś mnie.
+> Ty | To be fair, your idea wasn't bad either. | Uczciwie mówiąc, twój pomysł też nie był zły.
+? What is the problem at the far end? | Some lights don't work | It is too crowded | The door is locked
+? What do they agree to do? | Start here and swap later | Start at the far end | Wait until Monday
+
+# rozmowy | Prośba i grzeczna odmowa | Ktoś prosi o pomoc, a Ty masz pełne ręce roboty.
+= to do someone a favour | wyświadczyć komuś przysługę | Could you *do me a favour*?
+= would you mind | czy miałbyś coś przeciwko | *Would you mind* closing the door?
+= to be tied up | być zajętym | I'm *tied up* until three.
+= I'd rather not | wolałbym nie | Work on Sunday? *I'd rather not*.
+= to give someone a lift | podwieźć kogoś | Can you *give me a lift* to the station?
+= in a hurry | w pośpiechu | Sorry, I'm *in a hurry*.
+= to owe | być winnym, być dłużnym | Thanks, I *owe* you a coffee.
+> Kolega | Could you do me a favour and help me with this drum? | Zrobisz mi przysługę i pomożesz mi z tym bębnem?
+> Ty | I'm a bit tied up right now. Can it wait half an hour? | Teraz jestem trochę zajęty. Może to poczekać pół godziny?
+> Kolega | Sure, it's not urgent. Would you mind if I borrowed your trolley? | Jasne, nie pali się. Mogę pożyczyć twój wózek?
+> Ty | Go ahead, but bring it back, please. The last one disappeared. | Śmiało, tylko oddaj, proszę. Poprzedni zniknął.
+> Kolega | I promise. Are you driving into town after work, by any chance? | Obiecuję. A nie jedziesz może po pracy do miasta?
+> Ty | Yes, I am. Do you need a lift? | Jadę. Podwieźć cię?
+> Kolega | That would be great. I owe you one. | Byłoby super. Mam u ciebie dług.
+> Ty | Don't worry about it. Just be at the car at five. | Daj spokój. Bądź tylko przy aucie o piątej.
+? Why can't he help immediately? | He is busy | He is in town | He has hurt his back
+? What does the colleague borrow? | A trolley | A car | A drum
+
+# rozmowy | Opowiadasz o sobie | Nowy kolega pyta, skąd jesteś i jak Ci się tu żyje.
+= originally from | pochodzić z | I'm *originally from* Poland.
+= to grow up | dorastać | I *grew up* in a small town.
+= to settle in | zadomowić się | It took me a month to *settle in*.
+= to be used to | być przyzwyczajonym do | I'm *used to* cold winters.
+= homesick | stęskniony za domem | I sometimes feel *homesick*.
+= to end up | wylądować gdzieś, skończyć jako | How did you *end up* in Norway?
+= to get on with | dogadywać się z | I *get on with* everyone in the team.
+> Kolega | Your English is good. Where are you from? | Dobrze mówisz po angielsku. Skąd jesteś?
+> Ty | Thanks, I'm still learning. I'm originally from Poland. | Dzięki, ciągle się uczę. Pochodzę z Polski.
+> Kolega | And how did you end up in Norway? | A jak trafiłeś do Norwegii?
+> Ty | A friend told me about a job here, and I decided to try. | Znajomy powiedział mi o pracy i postanowiłem spróbować.
+> Kolega | Is it hard to be away from home? | Ciężko być z dala od domu?
+> Ty | Sometimes I get homesick, but we talk every evening. | Czasem tęsknię, ale rozmawiamy co wieczór.
+> Kolega | And have you got used to the weather? | A do pogody już przywykłeś?
+> Ty | The cold is fine. The dark winters are harder. | Zimno mi nie przeszkadza. Gorzej z ciemnymi zimami.
+? How did he find the job? | Through a friend | Through an advert | Through his family
+? What does he find difficult? | The dark winters | The cold | The language
+
+# rozmowy | Nieporozumienie i przeprosiny | Coś poszło nie tak. Wyjaśniacie to spokojnie.
+= my fault | moja wina | Sorry, that was *my fault*.
+= to mix up | pomylić ze sobą | I always *mix up* their names.
+= on purpose | specjalnie, celowo | He didn't do it *on purpose*.
+= it slipped my mind | wyleciało mi z głowy | I meant to call, but *it slipped my mind*.
+= to make up for | zrekompensować, nadrobić | Let me *make up for* it.
+= no hard feelings | bez urazy | It was only a joke, *no hard feelings*.
+= to blame | obwiniać | I don't *blame* you.
+> Kolega | Did you take my drill this morning? I looked everywhere. | Wziąłeś rano moją wiertarkę? Szukałem jej wszędzie.
+> Ty | Oh no, I must have mixed them up. They look the same. | O nie, musiałem je pomylić. Wyglądają tak samo.
+> Kolega | I lost an hour because of that. | Straciłem przez to godzinę.
+> Ty | I'm really sorry, it's my fault. I didn't do it on purpose. | Bardzo przepraszam, moja wina. Nie zrobiłem tego specjalnie.
+> Kolega | I know. I was just annoyed. | Wiem. Po prostu się wkurzyłem.
+> Ty | I don't blame you. Let me help you catch up after the break. | Nie dziwię ci się. Pomogę ci to nadrobić po przerwie.
+> Kolega | Deal. And let's put our names on the tools. | Umowa stoi. I podpiszmy narzędzia.
+> Ty | Good idea. No hard feelings? | Dobry pomysł. Bez urazy?
+? What happened to the drill? | It was taken by mistake | It broke | It was stolen
+? How will they avoid the problem in future? | By putting names on the tools | By buying new drills | By working separately
+
+# rozmowy | Rozmowa przez telefon | Słaby zasięg, a trzeba umówić się z biurem.
+= to hang on | poczekać chwilę | *Hang on*, I'll find a pen.
+= to call back | oddzwonić | Can I *call you back* in five minutes?
+= to break up | przerywać (o połączeniu) | You're *breaking up*, I can't hear you.
+= to put someone through | połączyć z kimś | I'll *put you through* to the office.
+= to get hold of | złapać kogoś, skontaktować się | I can't *get hold of* the manager.
+= to speak up | mówić głośniej | Could you *speak up* a bit?
+= to spell | przeliterować | Can you *spell* your surname, please?
+> Biuro | Good morning, how can I help? | Dzień dobry, w czym mogę pomóc?
+> Ty | Hello, I'm trying to get hold of Kari from the pay office. | Dzień dobry, próbuję złapać Kari z działu płac.
+> Biuro | Sorry, you're breaking up. Could you speak up a bit? | Przepraszam, przerywa. Może pan mówić trochę głośniej?
+> Ty | Hang on, I'll go outside. Is that better now? | Chwileczkę, wyjdę na zewnątrz. Teraz lepiej?
+> Biuro | Much better. Kari is in a meeting. Can I take a message? | Dużo lepiej. Kari jest na spotkaniu. Coś przekazać?
+> Ty | Yes, please. Could she call me back after three? | Tak, poproszę. Czy mogłaby oddzwonić po trzeciej?
+> Biuro | Of course. Could you spell your surname for me? | Oczywiście. Może pan przeliterować nazwisko?
+> Ty | Sure, and I'll give you my number as well. | Jasne, podam też od razu numer.
+? Why does he go outside? | To get a better signal | To meet Kari | To smoke
+? When should Kari call back? | After three | Before three | Tomorrow morning
+
+# rozmowy | Luźne gadki w ekipie | Żarty i potoczne zwroty, których nie ma w podręczniku.
+= piece of cake | bułka z masłem | Don't worry, it's a *piece of cake*.
+= to call it a day | kończyć na dziś | It's late, let's *call it a day*.
+= to get the hang of | złapać, o co chodzi, nabrać wprawy | You'll soon *get the hang of* it.
+= you're kidding | żartujesz | They cancelled it again? *You're kidding!*
+= to pull someone's leg | wkręcać kogoś, nabierać | Relax, I'm just *pulling your leg*.
+= to be fed up with | mieć czegoś dość | I'm *fed up with* this rain.
+= fingers crossed | trzymam kciuki | The test is tomorrow, *fingers crossed*.
+> Kolega | The boss says we're working on Christmas Day. | Szef mówi, że w Boże Narodzenie pracujemy.
+> Ty | You're kidding! I've already bought my ticket home. | Żartujesz! Mam już kupiony bilet do domu.
+> Kolega | Relax, I'm just pulling your leg. | Spokojnie, tylko cię wkręcam.
+> Ty | Very funny. My heart almost stopped. | Bardzo śmieszne. O mało nie dostałem zawału.
+> Kolega | How's the new bending machine, by the way? | A jak tam nowa giętarka?
+> Ty | It was a nightmare at first, but I'm getting the hang of it. | Na początku koszmar, ale powoli łapię, o co chodzi.
+> Kolega | See? Piece of cake. Shall we call it a day? | Widzisz? Bułka z masłem. Kończymy na dziś?
+> Ty | Definitely. I'm fed up with these stairs. | Zdecydowanie. Mam dość tych schodów.
+? Was the colleague serious about Christmas? | No, he was joking | Yes, he was | He wasn't sure
+? How is the new machine going? | He is getting better at it | He can't use it at all | It has broken down
 `;
 
 // kategoria | angielski | polski
 const PHRASES_SRC = `
 Bezpieczeństwo | Stop! Don't touch that! | Stój! Nie dotykaj tego!
-Bezpieczeństwo | Is the circuit isolated? | Czy obwód jest odłączony?
+Bezpieczeństwo | Has anyone tested this for voltage? | Czy ktoś sprawdził tu napięcie?
 Bezpieczeństwo | Is it live or dead? | Jest pod napięciem czy bez?
 Bezpieczeństwo | Who has the key to this padlock? | Kto ma klucz do tej kłódki?
 Bezpieczeństwo | Do we have a permit for this? | Mamy na to pozwolenie?
-Bezpieczeństwo | I don't feel safe doing this. | Nie czuję się bezpiecznie, robiąc to.
+Bezpieczeństwo | I don't feel safe doing this. | To nie jest bezpieczne, nie chcę tego robić.
 Bezpieczeństwo | Please stand back. | Proszę się odsunąć.
 Bezpieczeństwo | I'd like to report a near miss. | Chcę zgłosić zdarzenie potencjalnie wypadkowe.
 Nagły wypadek | Call an ambulance! | Wezwij karetkę!
@@ -596,12 +748,12 @@ Gdy nie rozumiesz | Could you say that again, please? | Możesz powtórzyć?
 Gdy nie rozumiesz | Could you speak a bit more slowly? | Możesz mówić trochę wolniej?
 Gdy nie rozumiesz | What does that word mean? | Co znaczy to słowo?
 Gdy nie rozumiesz | Do you mean this one or that one? | Chodzi ci o ten czy o tamten?
-Gdy nie rozumiesz | Let me check that I've understood. | Upewnię się, że dobrze zrozumiałem.
+Gdy nie rozumiesz | Let me check that I've understood. | Sprawdzę, czy dobrze zrozumiałem.
 Gdy nie rozumiesz | Could you show me on the drawing? | Możesz mi pokazać na rysunku?
 Gdy nie rozumiesz | Can you text me the details? | Możesz mi wysłać szczegóły SMS-em?
 Praca na co dzień | Can you give me a hand? | Możesz mi pomóc?
 Praca na co dzień | Where should this cable go? | Dokąd ma iść ten kabel?
-Praca na co dzień | Which breaker feeds this panel? | Który wyłącznik zasila tę rozdzielnicę?
+Praca na co dzień | Can you pass me the pliers? | Podasz mi kombinerki?
 Praca na co dzień | Hold this for a second, please. | Przytrzymaj to przez chwilę.
 Praca na co dzień | We need a longer ladder. | Potrzebujemy dłuższej drabiny.
 Praca na co dzień | This cable is too short. | Ten kabel jest za krótki.
@@ -613,7 +765,7 @@ Z kierownikiem | We need more time for testing. | Potrzebujemy więcej czasu na 
 Z kierownikiem | That wasn't in the drawing. | Tego nie było na rysunku.
 Z kierownikiem | Could you confirm that by email? | Możesz to potwierdzić mailem?
 Z kierownikiem | I need Friday off, please. | Potrzebuję wolnego w piątek.
-Z kierownikiem | There's a mistake in my payslip. | W moim pasku wypłaty jest błąd.
+Z kierownikiem | There's a mistake in my payslip. | Mam błąd na pasku wypłaty.
 Z kierownikiem | How many hours do I have this month? | Ile mam godzin w tym miesiącu?
 Podróż | Where can I collect my luggage? | Gdzie mogę odebrać bagaż?
 Podróż | My suitcase hasn't arrived. | Moja walizka nie dotarła.
@@ -622,18 +774,40 @@ Podróż | Is this seat taken? | Czy to miejsce jest zajęte?
 Podróż | Could I have a receipt, please? | Mogę prosić o paragon?
 Podróż | Can I check out later? | Mogę się wymeldować później?
 Siłownia | Are you using this? | Używasz tego?
-Siłownia | Can you spot me? | Możesz mnie asekurować?
-Siłownia | How many sets have you got left? | Ile serii ci zostało?
+Siłownia | Do I need to book this class? | Czy na te zajęcia trzeba się zapisać?
+Siłownia | Will you be much longer? | Długo ci jeszcze zejdzie?
 Siłownia | Could you put the weights back, please? | Możesz odłożyć ciężary?
 Jedzenie | Does this contain nuts? | Czy to zawiera orzechy?
 Jedzenie | No sugar for me, thanks. | Dla mnie bez cukru, dzięki.
 Jedzenie | Can I get that to take away? | Mogę to wziąć na wynos?
-Jedzenie | Could we have the bill, please? | Możemy prosić o rachunek?
-Rozmowy w przerwie | How was your weekend? | Jak minął weekend?
-Rozmowy w przerwie | How long have you worked here? | Jak długo tu pracujesz?
-Rozmowy w przerwie | I fly home every few weeks. | Co kilka tygodni lecę do domu.
-Rozmowy w przerwie | Any plans for tonight? | Masz plany na wieczór?
-Rozmowy w przerwie | Have a good one! | Miłego dnia!
+Jedzenie | Can we pay separately? | Możemy zapłacić osobno?
+Zaczynasz rozmowę | How was your weekend? | Jak minął weekend?
+Zaczynasz rozmowę | Have you got a second? | Masz sekundę?
+Zaczynasz rozmowę | Long time no see! | Kopę lat!
+Zaczynasz rozmowę | Mind if I join you? | Mogę się dosiąść?
+Zaczynasz rozmowę | You look tired. Rough night? | Wyglądasz na zmęczonego. Ciężka noc?
+Zaczynasz rozmowę | Have you heard the news? | Słyszałeś nowinę?
+Zaczynasz rozmowę | How long have you worked here? | Jak długo tu pracujesz?
+Zaczynasz rozmowę | I fly home every few weeks. | Co kilka tygodni lecę do domu.
+Zaczynasz rozmowę | Any plans for tonight? | Masz plany na wieczór?
+Reagujesz | That's a shame. | Szkoda.
+Reagujesz | Good for you! | No i super, gratuluję!
+Reagujesz | No way! | Nie gadaj!
+Reagujesz | I know what you mean. | Wiem, co masz na myśli.
+Reagujesz | It happens to everyone. | Każdemu się zdarza.
+Reagujesz | You're absolutely right. | Masz całkowitą rację.
+Reagujesz | I don't mind either way. | Wszystko mi jedno.
+Reagujesz | It's up to you. | Ty decydujesz.
+Szukasz słowa | How do I put it? | Jak by to powiedzieć?
+Szukasz słowa | It's on the tip of my tongue. | Mam to na końcu języka.
+Szukasz słowa | What do you call this in English? | Jak to się nazywa po angielsku?
+Szukasz słowa | Let me think for a moment. | Daj mi chwilę pomyśleć.
+Szukasz słowa | It's a kind of tool for cutting cables. | To takie narzędzie do cięcia kabli.
+Kończysz rozmowę | Anyway, I'd better get back to work. | Dobra, muszę wracać do pracy.
+Kończysz rozmowę | It was nice talking to you. | Miło się rozmawiało.
+Kończysz rozmowę | Say hi to your family. | Pozdrów rodzinę.
+Kończysz rozmowę | See you tomorrow! | Do jutra!
+Kończysz rozmowę | Have a good one! | Trzymaj się, miłego dnia!
 `;
 
 const parts = l => l.split('|').map(s => s.trim());
@@ -648,10 +822,13 @@ const LESSONS = LESSONS_SRC.trim().split(/\n\s*\n/).map(block => {
   }
   return o;
 });
+// Kolejność nauki: lekcja rozmów (dopisane na końcu, od 30) wchodzi po każdych trzech pozostałych.
+const ORDER = [];
+for (let i = 0, talk = 30; i < 30; i++) { ORDER.push(i); if (i % 3 === 2 && talk < LESSONS.length) ORDER.push(talk++); }
 const PHRASES = PHRASES_SRC.trim().split('\n').map(l => { const p = parts(l); return { cat: p[0], en: p[1], pl: p[2] }; });
 // Pojedyncze zdania z dialogu do ćwiczenia "ułóż zdanie" (tylko gdy polska wersja ma tyle samo zdań).
 const sentences = L => L.talk.flatMap(t => {
   const cut = s => s.match(/[^.?!]+[.?!]+/g).map(x => x.trim()), en = cut(t.en), pl = cut(t.pl);
   return en.length === pl.length ? en.map((e, i) => ({ en: e, pl: pl[i] })) : [];
 }).filter(x => { const n = x.en.split(' ').length; return n >= 5 && n <= 10; });
-if (typeof module !== 'undefined') module.exports = { LESSONS, PHRASES, sentences };
+if (typeof module !== 'undefined') module.exports = { LESSONS, ORDER, PHRASES, sentences };
