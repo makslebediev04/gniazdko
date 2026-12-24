@@ -56,17 +56,51 @@ const voice = () => {
   return v.find(x => /en.GB/i.test(x.lang)) || v[0];
 };
 let talkRun = 0;
-const speak = (text, slow, pitch = 1, end) => {
-  if (!synth) return;
+// Zapas: syntezator telefonu, gdy nagrania nie da się wczytać.
+const robot = (text, slow, pitch, end) => {
+  if (!synth) return end?.();
   const u = new SpeechSynthesisUtterance(text), v = voice();
   u.lang = v?.lang || 'en-GB'; if (v) u.voice = v;
   u.rate = slow ? .65 : .95; u.pitch = pitch;
   if (end) { u.onend = end; u.onerror = end; }
   synth.speak(u);
 };
-const hush = () => { talkRun++; synth?.cancel(); };
+// Nagrania: jedna paczka MP3 na lekcję, spis w index.json { skrót zdania: [paczka, początek, długość] }.
+const VOICES = 'voice1/', files = {}, player = new Audio();
+const key = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+const store = () => window.caches ? caches.open('gniazdko-voice1').catch(() => null) : Promise.resolve(null);
+const load = async name => {
+  const c = await store(), hit = await c?.match(VOICES + name);
+  if (hit) return hit;
+  const r = await fetch(VOICES + name);
+  if (!r.ok) throw Error(name + ' ' + r.status);
+  await c?.put(VOICES + name, r.clone()).catch(() => { });
+  return r;
+};
+const file = (name, type) => files[name] ||= load(name).then(r => r[type]()).catch(e => { delete files[name]; throw e; });
+let sayRun = 0;
+const speak = async (text, slow, pitch = 1, end) => {
+  const run = ++sayRun;
+  try {
+    const [n, from, len] = (await file('index.json', 'json'))[key(text)];
+    const pack = await file(n + '.bin', 'arrayBuffer');
+    if (run !== sayRun) return;
+    URL.revokeObjectURL(player.src);
+    player.src = URL.createObjectURL(new Blob([pack.slice(from, from + len)], { type: 'audio/mpeg' }));
+    player.defaultPlaybackRate = player.playbackRate = slow ? .7 : 1;
+    player.onended = end || null;
+    await player.play();
+  } catch { if (run === sayRun) robot(text, slow, pitch, end); }
+};
+// Wszystkie nagrania zapisują się w tle, żeby działały bez zasięgu.
+const saveVoices = async () => {
+  if (!window.caches || window.top !== window) return;
+  try { for (const n of new Set(Object.values(await file('index.json', 'json')).map(x => x[0]))) await load(n + '.bin'); } catch { }
+};
+setTimeout(saveVoices, 3000);
+const hush = () => { talkRun++; sayRun++; player.pause(); synth?.cancel(); };
 const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8"/></svg>';
-const sayBtns = t => synth ? `<div class="say"><button data-a="say" data-t="${esc(t)}">${SPK}Posłuchaj</button><button data-a="slow" data-t="${esc(t)}">Wolniej</button></div>` : '';
+const sayBtns = t => `<div class="say"><button data-a="say" data-t="${esc(t)}">${SPK}Posłuchaj</button><button data-a="slow" data-t="${esc(t)}">Wolniej</button></div>`;
 
 // ---------- widoki ----------
 let S = null;          // trwająca sesja: zwykłe dane
@@ -130,7 +164,7 @@ const views = {
 const hits = () => {
   const q = query.trim().toLowerCase(), r = PHRASES.filter(p => q ? (p.en + ' ' + p.pl).toLowerCase().includes(q) : !group || p.cat === group);
   if (!r.length) return '<p class="gap">Nic nie znalazłem. Wpisz krótsze słowo, np. „kabel”.</p>';
-  return [...new Set(r.map(p => p.cat))].map(c => `<section><h2>${c}</h2><ul class="list">${r.filter(p => p.cat === c).map(p => `<li><button data-a="say" data-t="${esc(p.en)}"><span><b lang="en">${esc(p.en)}</b><small>${esc(p.pl)}</small></span>${synth ? SPK : ''}</button></li>`).join('')}</ul></section>`).join('');
+  return [...new Set(r.map(p => p.cat))].map(c => `<section><h2>${c}</h2><ul class="list">${r.filter(p => p.cat === c).map(p => `<li><button data-a="say" data-t="${esc(p.en)}"><span><b lang="en">${esc(p.en)}</b><small>${esc(p.pl)}</small></span>${SPK}</button></li>`).join('')}</ul></section>`).join('');
 };
 
 // ---------- sesje ----------
@@ -201,12 +235,12 @@ const stepViews = [
   },
   () => { // słówka
     const x = LESSONS[S.l].words[S.items[S.i]];
-    return `<div class="mid"><p class="word" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}${synth ? `<div class="say"><button data-a="say" data-t="${esc(plain(x.ex))}">${SPK}Całe zdanie</button></div>` : ''}</div></div>
+    return `<div class="mid"><p class="word" lang="en">${x.en}</p><p class="pl">${x.pl}</p>${sayBtns(x.en)}<div class="ex" lang="en">${mark(x.ex)}<div class="say"><button data-a="say" data-t="${esc(plain(x.ex))}">${SPK}Całe zdanie</button></div></div></div>
       <div class="row act">${S.i ? '<button class="alt" data-a="back">Wstecz</button>' : ''}<button class="go" data-a="fwd">Dalej</button></div>`;
   },
   () => { // dialog
     const L = LESSONS[S.l];
-    return `<h1 class="gap">${L.title}</h1><p class="pl">${L.scene}</p><div class="say">${synth ? `<button data-a="all">${SPK}Cała rozmowa</button>` : ''}<button data-a="pl" aria-pressed="${S.pl}">${S.pl ? 'Ukryj tłumaczenie' : 'Pokaż tłumaczenie'}</button></div>
+    return `<h1 class="gap">${L.title}</h1><p class="pl">${L.scene}</p><div class="say"><button data-a="all">${SPK}Cała rozmowa</button><button data-a="pl" aria-pressed="${S.pl}">${S.pl ? 'Ukryj tłumaczenie' : 'Pokaż tłumaczenie'}</button></div>
       <div class="talk">${L.talk.map((t, i) => `<button data-a="line" data-i="${i}" class="${t.who === 'Ty' ? 'me' : ''}"><small>${t.who}</small><span lang="en">${esc(t.en)}</span>${S.pl ? `<em>${esc(t.pl)}</em>` : ''}</button>`).join('')}</div>
       <div class="act"><button class="go" data-a="fwd">Dalej</button></div>`;
   },
