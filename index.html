@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Gniazdko: angielski</title>
+<meta name="claude:search" content="Aplikacja do codziennej nauki angielskiego dla elektryka na budowie data center. Lekcje ze słówkami, dialogami, ćwiczeniami i mówieniem, powtórki rozłożone w czasie i ściąga zwrotów. Ekran główny pokazuje kabel, którego kolorowe żyły podłączają się wraz z postępem. Polish-English language learning app, flashcards, phrasebook.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a5ca8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14181b);--ink:light-dark(#15191c,#f0f2f1);--soft:light-dark(#555d62,#a9b1b5);
+--line:light-dark(#d3d7d6,#363d41);--panel:light-dark(#dfe2df,#252b2f);--card:light-dark(#ffffff,#1d2327);
+--blue:light-dark(#0a5ca8,#0a5ca8);--link:light-dark(#0a5ca8,#7dbcf5);--ok:light-dark(#1c7a35,#7ed492);--bad:light-dark(#b3261e,#ff9c93);
+--edge:light-dark(#00000040,#ffffff70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+main:focus{outline:0}
+main{padding-bottom:104px}
+.in{max-width:720px;margin:auto;padding-inline:20px}
+.top{background:var(--blue);color:#fff;padding-block:28px 30px}
+.top p{margin-top:8px;font-size:18px;max-width:34em}
+.top .meta{display:flex;justify-content:space-between;gap:12px;margin:0 0 20px;font-weight:600;font-size:16px}
+.top :focus-visible{outline-color:#fff}
+
+.box{background:var(--panel);padding-block:22px 26px}
+.cable{display:grid;grid-template-columns:34% 1fr;height:340px}
+.cable svg{width:100%;height:340px;display:block}
+.cable ol{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(5,68px)}
+.cable li{display:flex;align-items:center}
+.cable li button{width:100%;height:58px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:4px;padding:0 14px 0 10px}
+.cable li button[aria-current]{box-shadow:0 0 0 3px var(--link)}
+.cable button:disabled{cursor:default}.cable b{display:block;line-height:1.2}
+.cable small{font-size:14px;color:var(--soft);display:block;line-height:1.3}
+.screw{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);position:relative}
+.screw::after{content:"";position:absolute;left:3px;right:3px;top:10px;height:2px;background:var(--soft)}
+.on .screw{background:var(--ok);border-color:var(--ok)}
+.on .screw::after{background:var(--card);transform:rotate(-45deg)}
+
+.go{background:var(--blue);color:#fff;font-weight:600;font-size:18px;padding:12px 22px;border-radius:4px;width:100%;min-height:56px}
+.go:disabled{opacity:.45;cursor:default}
+.alt{border:2px solid var(--line);border-radius:4px;padding:10px 18px;font-weight:600;background:var(--card)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.gap{margin-top:20px}
+.note{color:var(--soft);font-size:15px}
+
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:auto}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;min-height:60px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none}
+nav a[aria-current]{color:var(--link);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.run nav{display:none}.run main{padding-bottom:32px}
+
+.bar{display:flex;align-items:center;gap:14px;padding-block:10px}
+.bar button{width:48px;font-size:28px;line-height:1;margin-left:-12px}
+.bar i{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--blue)}
+.word{font-size:clamp(32px,9vw,44px);line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+.pl{font-size:20px;color:var(--soft);margin-top:8px}
+.ex{background:var(--panel);border-radius:4px;padding:18px;font-size:20px;line-height:1.4;margin-top:22px}
+.ex mark{background:none;color:inherit;font-weight:700;border-bottom:3px solid #e3b900}
+.say{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.say button{border:2px solid var(--link);color:var(--link);border-radius:24px;padding:0 18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.say svg{width:22px;height:22px;fill:currentColor}
+
+.talk{display:grid;gap:12px;margin-top:20px}
+.talk button{text-align:left;background:var(--panel);border-radius:4px 16px 16px 16px;padding:12px 16px;max-width:88%;justify-self:start}
+.talk .me{background:var(--blue);color:#fff;justify-self:end;border-radius:16px 4px 16px 16px}
+.talk small{display:block;font-size:14px;font-weight:600;opacity:.8}
+.talk em{display:block;font-style:normal;font-size:16px;margin-top:6px;padding-top:6px;border-top:1px solid currentColor}
+.talk .now{box-shadow:0 0 0 3px #e3b900}
+
+.opts{display:grid;gap:10px;margin-top:22px}
+.opts button{border:2px solid var(--line);border-radius:4px;padding:12px 16px;text-align:left;font-size:18px;background:var(--card)}
+.opts .good{border-color:var(--ok);color:var(--ok);font-weight:700}.opts .wrong{border-color:var(--bad);color:var(--bad)}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:4px;background:var(--card);padding:12px 14px;font-size:18px;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{border:2px solid var(--line);border-radius:4px;background:var(--card);padding:0 14px;font-size:18px}
+.chips.ans{min-height:70px;padding:9px;background:var(--panel);border-radius:4px}
+.res{margin-top:20px;font-size:18px}.res b{display:block}.res.y b{color:var(--ok)}.res.n b{color:var(--bad)}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 0}
+.list span{flex:1}.list b{display:block;line-height:1.25;font-weight:600;font-size:18px}
+.list small{font-size:15px;color:var(--soft);display:block}
+.list svg{width:22px;height:22px;fill:var(--link);flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 3px 8px}
+.tabs button{flex:none;border:2px solid var(--line);border-radius:24px;padding:0 16px;font-size:16px;font-weight:500}
+.tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.figs b{display:block;font-size:clamp(38px,11vw,60px);line-height:1;font-weight:700}
+.figs span{font-size:16px;line-height:1.25;display:block;margin-top:6px}
+.tp{margin-top:16px}.tp div{display:flex;justify-content:space-between}
+.tp i{display:block;height:14px;background:var(--panel);margin-top:4px}.tp i::before{content:"";display:block;height:100%;width:var(--p);background:var(--c)}
+section{margin-top:34px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+@media(max-width:380px){.cable{grid-template-columns:24% 1fr}.in{padding-inline:16px}}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1"><div class="in" style="padding-top:28px"><h1>Gniazdko</h1><p>Wczytuję lekcje.</p></div></main>
+<nav aria-label="Menu"><div>
+<a href="#dzis"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg>Dziś</a>
+<a href="#lekcje"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Lekcje</a>
+<a href="#sciaga"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Ściąga</a>
+<a href="#postep"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></svg>Postęp</a>
+</div></nav>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
